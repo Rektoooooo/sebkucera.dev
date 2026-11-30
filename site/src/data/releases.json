@@ -30,15 +30,19 @@
     "store": true
   },
   "bow": {
-    "version": "0.2.2",
-    "date": "2026-11-28",
-    "summary": "Watch F1 TV, Netflix and other protected video, zoom with the trackpad, and see why a page didn't load.",
-    "count": 5,
+    "version": "0.2.3",
+    "date": "2026-11-29",
+    "summary": "Google's current sign-in, and a hidden sidebar that stays steady.",
+    "count": 6,
     "first": {
       "version": "0.1.0",
       "date": "2026-10-28"
     },
     "history": [
+      {
+        "version": "0.2.3",
+        "date": "2026-11-29"
+      },
       {
         "version": "0.2.2",
         "date": "2026-11-28"
@@ -54,10 +58,6 @@
       {
         "version": "0.1.1",
         "date": "2026-10-29"
-      },
-      {
-        "version": "0.1.0",
-        "date": "2026-10-28"
       }
     ],
     "url": "https://github.com/Rektoooooo/bow/releases"
