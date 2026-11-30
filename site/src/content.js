@@ -254,6 +254,57 @@ export const APPS = {
     ],
   },
 
+  airflow: {
+    name: 'Airflow',
+    subtitle: 'Fan control for Apple silicon Macs',
+    icon: '/img/apps/airflow.webp',
+    launched: { date: '2026-11-30', note: '$4.99, with a 7-day free trial' },
+    action: { label: 'Try free for 7 days', href: 'https://airflow.sebthe.dev' },
+    card: {
+      eyebrow: 'Menu bar',
+      title: 'Fan control that can’t lock you out',
+      tagline: 'Presets, curves and a 95 °C failsafe',
+      cta: 'TRY',
+      bg: 'bg-airflow',
+    },
+    row: 'Fan control with presets and a failsafe',
+    strip: [
+      { label: 'Price', value: '$4.99', note: '7-day free trial' },
+      { label: 'One license', value: '3 Macs', note: 'Every account' },
+      { label: 'Requires', value: 'macOS 26', note: 'Apple silicon' },
+      { label: 'Failsafe', value: '95 °C', note: 'Back to macOS' },
+      { label: 'Lives in', value: 'Menu bar', note: 'No Dock icon' },
+    ],
+    shotsKind: 'panel',
+    shots: [
+      { src: '/img/shots/airflow-1.webp', w: 560, h: 1093 },
+      { src: '/img/shots/airflow-2.webp', w: 560, h: 1095 },
+      { src: '/img/shots/airflow-3.webp', w: 1400, h: 1025 },
+      { src: '/img/shots/airflow-4.webp', w: 1400, h: 1025 },
+      { src: '/img/shots/airflow-5.webp', w: 1400, h: 1025 },
+    ],
+    description: [
+      'Airflow puts your Mac’s fans in the menu bar. Pick a preset (Auto, Full blast or one of your own), give each fan a fixed speed or a curve that follows the CPU, GPU or any other sensor, and watch live fan speeds and temperatures.',
+      'It’s built so it can’t lock you out. One background helper owns the fans for every account on the Mac, every change is checked against what the fans actually do, and if the CPU or GPU stays at 95 °C while you’re holding a fan down, the fans go back to macOS. Hotkeys, Shortcuts and a command-line tool (airflowctl) are included.',
+    ],
+    features: [
+      'Presets: Auto, Full blast and your own',
+      'Temperature curves you drag into shape',
+      'Live fan speeds and temperatures',
+      'Every change confirmed against the real fans',
+      '95 °C failsafe hands the fans back to macOS',
+      'Hotkeys, Shortcuts and airflowctl',
+    ],
+    info: [
+      ['Category', 'Utilities'],
+      ['Compatibility', 'Apple silicon Mac with macOS 26 or later'],
+      ['Price', '7-day free trial, then $4.99 once'],
+      ['Devices', 'One license covers up to 3 Macs, every account on each'],
+      ['Built with', 'Swift 6, SwiftUI'],
+    ],
+    links: [['Website', 'https://airflow.sebthe.dev']],
+  },
+
   'cc-settings': {
     name: 'CC Settings',
     subtitle: 'Claude Code settings, native on your Mac',
@@ -650,7 +701,7 @@ Object.assign(APPS, {
 export const DISCOVER = {
   featured: 'drivepass',
   appStore: ['shadowlift', 'myhabitowl'],
-  mac: ['bow', 'cc-settings', 'homerow'],
+  mac: ['bow', 'cc-settings', 'airflow', 'homerow'],
   more: ['stayawake', 'mealprepai', 'mycartally', 'applytailor', 'redstone'],
   clients: ['trefa', 'b24', 'localcoder'],
 }
@@ -663,4 +714,4 @@ export const NOTIFICATIONS = [
 ]
 
 // The Dock (Mac): app ids, with null for a divider.
-export const DOCK = ['shadowlift', 'myhabitowl', 'drivepass', null, 'bow', 'cc-settings', 'stayawake']
+export const DOCK = ['shadowlift', 'myhabitowl', 'drivepass', null, 'bow', 'cc-settings', 'airflow', 'stayawake']

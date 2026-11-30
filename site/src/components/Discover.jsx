@@ -102,7 +102,7 @@ export default function Discover({ date, time }) {
       <section className="sec" id="mac">
         <div className="sec-head">
           <h3>For the Mac and the web</h3>
-          <span>Free to use</span>
+          <span>Free, except Airflow</span>
         </div>
         <div className="mac">
           {DISCOVER.mac.map((id) => (

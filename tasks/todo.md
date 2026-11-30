@@ -139,6 +139,23 @@ The "Shipped so far" timeline only showed apps with App Store or GitHub release 
   (`div.flex h-[260px] w-[320px] shrink-0`) widens the page to 543px, so phones get sideways scroll/zoom
   and the cookie banner buttons end up off screen
 
+## Airflow (Seb, via the Airflow session, 2026-11-30)
+Fan control for Apple silicon Macs, live at https://airflow.sebthe.dev. v0.2.0 released 2026-11-30. Paid: 7-day
+trial, then $4.99 once through Polar; one license = up to 3 Macs. Private repo, so no GitHub link and no `repo`.
+- [x] APPS.airflow: `launched` 2026-11-30 (no release data), "Try free for 7 days" → airflow.sebthe.dev, TRY card
+      on bg-airflow (indigo + lavender glow). Facts checked in the Airflow README, project.yml (macOS 26,
+      Swift 6, LSUIElement) and the Airflow site (3 Macs)
+- [x] Icon: icon_512x512@2x cropped to the 824 tile, corners filled with the tile colour → 256 WebP. Shots:
+      2 popovers (560 wide) + presets, sensors, helper settings (1400 wide), `panel` gallery. The 2196×750 fan strip
+      was left out (too wide for a fixed-height gallery)
+- [x] Placement (Seb): Mac section, not first → bow, cc-settings, airflow, homerow; #mac grid 3 → 2 columns
+      (2×2; four across squeezed the names and cut the taglines). Cards stay 400px: at 340px the 176px icons
+      touched the titles. Label "Free to use" → "Free, except Airflow". Added to the Dock after CC Settings
+- Verified: vite build OK. #mac at 1440 (509×400 cards, 32px title→icon), 950 (280×400, 77px) and 375 (scroller,
+  285×400, no sideways scroll); app page at 1440 + 375 (gallery keeps each shot's ratio); Dock icon at small size;
+  Timeline shows "Airflow launched"
+- [x] Seb OK'd the 2×2 grid + new label ("ship it"); deployed from main and pushed
+
 ---
 
 # MC Panel Redesign + Full Admin Panel (2026-08-14)
