@@ -1,8 +1,8 @@
 {
   "drivepass": {
-    "version": "1.1",
-    "date": "2026-11-19",
-    "summary": "New: Junctions. See a junction from above, make your call and watch what happens. A wrong choice ends in a crash, so the rule sticks. The junctions come in 15 levels, from the easiest to the hardest, and every level earns stars. 3 junctions free every day, or all of them as often as you like with DrivePass Plus.",
+    "version": "1.1.1",
+    "date": "2026-11-30",
+    "summary": "New: DrivePass now comes in Vietnamese. The whole app, all 1,136 questions with explanations and the road sign catalogue. Switch in Settings.",
     "first": {
       "date": "2026-11-04"
     },
@@ -30,15 +30,19 @@
     "store": true
   },
   "bow": {
-    "version": "0.2.3",
-    "date": "2026-11-29",
-    "summary": "Google's current sign-in, and a hidden sidebar that stays steady.",
-    "count": 6,
+    "version": "0.2.4",
+    "date": "2026-11-30",
+    "summary": "Less memory for tabs you aren't using, and a way to see what each page uses.",
+    "count": 7,
     "first": {
       "version": "0.1.0",
       "date": "2026-10-28"
     },
     "history": [
+      {
+        "version": "0.2.4",
+        "date": "2026-11-30"
+      },
       {
         "version": "0.2.3",
         "date": "2026-11-29"
@@ -54,10 +58,6 @@
       {
         "version": "0.2.0",
         "date": "2026-11-01"
-      },
-      {
-        "version": "0.1.1",
-        "date": "2026-10-29"
       }
     ],
     "url": "https://github.com/Rektoooooo/bow/releases"
