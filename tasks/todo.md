@@ -156,6 +156,21 @@ trial, then $4.99 once through Polar; one license = up to 3 Macs. Private repo, 
   Timeline shows "Airflow launched"
 - [x] Seb OK'd the 2×2 grid + new label ("ship it"); deployed from main and pushed
 
+## Clawd Island first + Home Row to Websites (Seb, via the Clawd Island session, 2026-12-03)
+Seb: "add clawd island to my sebthe.dev website first mac app in the list and move homerow to website not mac apps".
+- [x] APPS.clawdisland: facts from the README, Info.plist and the site's src/lib/product.ts (macOS 14+, Apple
+      silicon, 3-day trial, one-time $9.99/1 Mac, $14.99/2, $24.99/4). `repo: 'clawd-island-releases'` (the
+      public releases repo; source is private) gives What's New + the timeline. Icon from AppIcon.icns, cropped
+      full-bleed; 5 shots from docs/ (hero, popups, pill, moods, settings), `mac` gallery; bg-clawd
+- [x] #mac: clawdisland, bow, cc-settings, airflow → "For the Mac" / "Two free, two with a free trial"
+- [x] "Client work" → "Websites" (Home Row, plus client sites; `DISCOVER.clients` → `DISCOVER.websites`, nav
+      labels too, section id stays #clients). Home Row got `site` for its Safari card. `.sites` 3 → 2 columns
+- [x] releases.mjs: Clawd Island's release notes are HTML, so the summary showed raw tags (and it's the newest
+      release, so it led the sidebar card). HTML now turns into paragraphs first; the other six summaries unchanged
+- [x] Phone galleries: flex stretch made every `mac` shot as tall as the tallest (hero 2.7:1 squashed to 1.07:1;
+      ApplyTailor slightly). `.gallery-track { align-items: center }`; desktop unaffected (fixed heights)
+- [x] Seb OK'd the screenshots ("ship it"); deployed from main and pushed
+
 ---
 
 # MC Panel Redesign + Full Admin Panel (2026-08-14)

@@ -29,6 +29,23 @@
     "url": "https://apps.apple.com/us/app/myhabitowl/id6757938878",
     "store": true
   },
+  "clawdisland": {
+    "version": "1.0.0",
+    "date": "2026-12-02",
+    "summary": "Claude Code, right by your Mac's camera. The first release.",
+    "count": 1,
+    "first": {
+      "version": "1.0.0",
+      "date": "2026-12-02"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-02"
+      }
+    ],
+    "url": "https://github.com/Rektoooooo/clawd-island-releases/releases"
+  },
   "bow": {
     "version": "0.2.4",
     "date": "2026-11-30",

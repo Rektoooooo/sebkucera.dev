@@ -12,9 +12,19 @@ const OWNER = 'Rektoooooo'
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../src/data/releases.json')
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {}
 
-// First paragraph of a release body, without markdown or images, as a one-line summary.
+// First paragraph of a release body, without markdown, HTML or images, as a one-line summary.
+// HTML bodies (Clawd Island's) are turned into the same shape first: block ends become paragraph
+// breaks, headings become '#' lines (skipped below), and the remaining tags go.
 function summary(body = '') {
   const para = body
+    .replace(/<h[1-6][^>]*>/gi, '\n\n# ')
+    .replace(/<\/(p|h[1-6]|ul|ol|li|div)>/gi, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#39;|&apos;/g, '’')
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .find((p) => p && !p.startsWith('#') && !p.startsWith('!['))

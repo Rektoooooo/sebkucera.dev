@@ -20,7 +20,7 @@ Everything you'd want to change lives in one file: **`site/src/content.js`**.
 
 - `APPS` — one entry per app: name, subtitle, icon, the blue button (`action`), the facts
   strip, screenshots, description, highlights and the Information table.
-- `DISCOVER` — which apps go where on the Discover page (featured, App Store, Mac, More, Client work).
+- `DISCOVER` — which apps go where on the Discover page (featured, App Store, Mac, More, Websites).
 - `NOTIFICATIONS` — the three lock-screen notifications.
 - `DOCK` — the apps in the Mac Dock (`null` draws a divider).
 - `ME`, `ABOUT`, `FACTS`, `STACK`, `LINKS` — your name, pitch, bio, quick facts, tools and links.
@@ -34,8 +34,9 @@ a grey second button next to the blue one (Bow's "Website").
 
 To add a client website: copy one of the `kind: 'client'` entries (trefa, b24, localcoder). `site` is
 the domain shown in the little Safari window, and its first screenshot is the page in that window.
-Then add its id to `DISCOVER.clients`. Client pages say "Built by Sebastian Kučera" and only
-link to other client work.
+Then add its id to `DISCOVER.websites`. Client pages say "Built by Sebastian Kučera" and only
+link to other client work. Your own sites can sit in Websites too (Home Row does): give the app a
+`site` and list its id there, without `kind: 'client'`.
 
 The link preview (what iMessage, WhatsApp, Slack and X show) is `site/public/img/og.jpg`: the lock
 screen at 1200×628, set in `site/index.html`. It's a screenshot, so retake it if the hero changes

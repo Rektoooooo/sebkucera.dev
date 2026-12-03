@@ -207,6 +207,61 @@ export const APPS = {
     links: [['Source code', gh('HabitFlow')]],
   },
 
+  clawdisland: {
+    name: 'Clawd Island',
+    subtitle: 'Claude Code, right by your Mac’s camera',
+    icon: '/img/apps/clawdisland.webp',
+    repo: 'clawd-island-releases',
+    action: { label: 'Try free for 3 days', href: 'https://clawdisland.sebthe.dev' },
+    card: {
+      eyebrow: 'Developer tools',
+      title: 'Claude Code, right by your camera',
+      tagline: 'Approve, answer and reply from the island',
+      cta: 'TRY',
+      bg: 'bg-clawd',
+    },
+    row: 'Claude Code sessions around your camera',
+    strip: [
+      { label: 'Price', value: '$9.99', note: 'After 3 free days' },
+      { label: 'License', value: 'One-time', note: '1, 2 or 4 Macs' },
+      { label: 'Requires', value: 'macOS 14', note: 'Apple silicon' },
+      { label: 'Works with', value: 'Claude', note: 'Code and the app' },
+      { label: 'Clawd', value: '16', note: 'LED moods' },
+    ],
+    shotsKind: 'mac',
+    shots: [
+      { src: '/img/shots/clawdisland-1.webp', w: 1400, h: 519 },
+      { src: '/img/shots/clawdisland-2.webp', w: 1400, h: 1066 },
+      { src: '/img/shots/clawdisland-3.webp', w: 1100, h: 943 },
+      { src: '/img/shots/clawdisland-4.webp', w: 1400, h: 1254 },
+      { src: '/img/shots/clawdisland-5.webp', w: 880, h: 820 },
+    ],
+    description: [
+      'Clawd Island is a small black island around the camera at the top of your MacBook’s screen. It shows what every Claude Code session is doing, and Clawd, a little LED mascot, animates differently for each state: thinking, writing, waiting for you or done.',
+      'When Claude asks a question, wants a permission or has a plan ready, it pops out of the island and you answer right there, with the diff in front of you. You can reply to a finished session, jump to its exact terminal tab with ⌃G, and keep an eye on your usage limits, all without switching windows.',
+    ],
+    features: [
+      'Every Claude Code session at a glance',
+      'Answer questions, permissions and plans from the island',
+      'Reply to a session without switching apps',
+      'Jump to the exact tab or session with ⌃G',
+      'Usage limits in the pill and the menu bar',
+      'StayAwake built in for a lid-shut Mac',
+    ],
+    info: [
+      ['Category', 'Developer tools'],
+      ['Compatibility', 'macOS 14 or later, Apple silicon'],
+      ['Works with', 'Claude Code in Terminal, iTerm2, Ghostty and tmux, and the Claude app'],
+      ['Price', 'Free for 3 days, then a one-time license'],
+      ['Licenses', '$9.99 for 1 Mac, $14.99 for 2, $24.99 for 4'],
+      ['Built with', 'Swift, SwiftUI, AppKit'],
+    ],
+    links: [
+      ['Website', 'https://clawdisland.sebthe.dev'],
+      ['Releases', gh('clawd-island-releases')],
+    ],
+  },
+
   bow: {
     name: 'Bow',
     subtitle: 'A browser in the spirit of Arc',
@@ -502,6 +557,7 @@ export const APPS = {
     subtitle: 'Touch-typing trainer in the browser',
     icon: '/img/apps/homerow.webp',
     repo: 'home-row',
+    site: 'homerow.sebthe.dev',
     launched: { date: '2026-11-23', note: 'Free, in your browser' },
     card: {
       eyebrow: 'Web',
@@ -701,9 +757,10 @@ Object.assign(APPS, {
 export const DISCOVER = {
   featured: 'drivepass',
   appStore: ['shadowlift', 'myhabitowl'],
-  mac: ['bow', 'cc-settings', 'airflow', 'homerow'],
+  mac: ['clawdisland', 'bow', 'cc-settings', 'airflow'],
   more: ['stayawake', 'mealprepai', 'mycartally', 'applytailor', 'redstone'],
-  clients: ['trefa', 'b24', 'localcoder'],
+  // Websites: Home Row (Sebastian's own) plus sites built for clients.
+  websites: ['homerow', 'trefa', 'b24', 'localcoder'],
 }
 
 // Lock-screen notifications. `app` opens that app's page; `href` jumps to a section.

@@ -101,8 +101,8 @@ export default function Discover({ date, time }) {
 
       <section className="sec" id="mac">
         <div className="sec-head">
-          <h3>For the Mac and the web</h3>
-          <span>Free, except Airflow</span>
+          <h3>For the Mac</h3>
+          <span>Two free, two with a free trial</span>
         </div>
         <div className="mac">
           {DISCOVER.mac.map((id) => (
@@ -125,11 +125,11 @@ export default function Discover({ date, time }) {
 
       <section className="sec" id="clients">
         <div className="sec-head">
-          <h3>Client work</h3>
-          <span>Websites I’ve built for clients</span>
+          <h3>Websites</h3>
+          <span>Home Row, plus sites I’ve built for clients</span>
         </div>
         <div className="sites">
-          {DISCOVER.clients.map((id) => (
+          {DISCOVER.websites.map((id) => (
             <SiteCard key={id} id={id} />
           ))}
         </div>

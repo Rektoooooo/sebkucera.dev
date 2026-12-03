@@ -297,6 +297,7 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .bg-bow { background: linear-gradient(160deg, #ff8fd0, #8a7dff 55%, #5ea8ff); }
 .bg-cc { background: radial-gradient(70% 60% at 50% 45%, #ff9d6e, transparent 75%), linear-gradient(160deg, #f0794a, #c9452a); }
 .bg-homerow { background: radial-gradient(55% 45% at 50% 58%, rgba(245, 165, 36, .42), transparent 72%), linear-gradient(160deg, #2b3147, #0c0f18); }
+.bg-clawd { background: radial-gradient(60% 50% at 50% 58%, rgba(232, 125, 92, .42), transparent 72%), linear-gradient(160deg, #3a2c28, #120e0d); }
 .bg-airflow { background: radial-gradient(60% 50% at 50% 58%, rgba(190, 150, 255, .5), transparent 72%), linear-gradient(160deg, #6d5bd0, #2a2266); }
 .bg-stay { background: radial-gradient(60% 50% at 50% 50%, rgba(46, 230, 90, .38), transparent 70%), linear-gradient(160deg, #2a2b30, #111215); }
 
@@ -314,7 +315,7 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .pill:hover { background: #e2e2e9; }
 
 /* Client work: each site in a little Safari window */
-.sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+.sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
 .site { display: flex; flex-direction: column; background: var(--card); transition: transform .45s var(--ease); }
 .site:hover { transform: translateY(-3px); }
 .site-window { margin: 16px 16px 0; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 10px 30px -12px rgba(0, 0, 0, .35); }
@@ -523,7 +524,7 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .strip .n { display: block; font-size: 12.5px; color: var(--text-3); white-space: nowrap; }
 
 .gallery { margin: 26px -44px 0; }
-.gallery-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 44px; padding: 4px 44px 20px; scrollbar-width: thin; }
+.gallery-track { display: flex; align-items: center; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 44px; padding: 4px 44px 20px; scrollbar-width: thin; }
 .gallery img { flex: none; height: clamp(360px, calc(100vh - 510px), 520px); width: auto; scroll-snap-align: start; border-radius: 24px; background: var(--card); box-shadow: 0 0 0 .5px var(--sep), 0 8px 24px -12px rgba(0, 0, 0, .25); }
 .gallery[data-kind="mac"] img { border-radius: 12px; }
 .gallery[data-kind="panel"] img { border-radius: 16px; }
