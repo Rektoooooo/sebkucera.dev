@@ -30,15 +30,23 @@
     "store": true
   },
   "clawdisland": {
-    "version": "1.0.0",
-    "date": "2026-12-02",
-    "summary": "Claude Code, right by your Mac's camera. The first release.",
-    "count": 1,
+    "version": "1.0.2",
+    "date": "2026-12-03",
+    "summary": "When Claude in the Claude app asks whether to start a task in its own session, you can answer from the island.",
+    "count": 3,
     "first": {
       "version": "1.0.0",
       "date": "2026-12-02"
     },
     "history": [
+      {
+        "version": "1.0.2",
+        "date": "2026-12-03"
+      },
+      {
+        "version": "1.0.1",
+        "date": "2026-12-03"
+      },
       {
         "version": "1.0.0",
         "date": "2026-12-02"
