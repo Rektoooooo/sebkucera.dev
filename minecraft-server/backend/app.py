@@ -61,13 +61,13 @@ MAX_UPLOAD_BYTES = 300 * 1024 * 1024  # 300 MB
 
 app = FastAPI(title="Minecraft Server Control Panel API")
 
-# CORS: the panel UI is served from sebkucera.dev (GitHub Pages).
+# CORS: the panel UI is served from sebthe.dev (GitHub Pages).
 # localhost entries allow local testing against the live API.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "https://sebkucera.dev",
-        "https://www.sebkucera.dev",
+        "https://sebthe.dev",
+        "https://www.sebthe.dev",
         "http://localhost:3000",
         "http://localhost:4321",
         "http://localhost:8080",

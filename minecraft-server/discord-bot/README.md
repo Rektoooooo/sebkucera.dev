@@ -41,7 +41,7 @@ Discord  ──gateway──▶  mcbot.service     (/srv/mcbot)
 The bot never touches `screen`, `java` or the Minecraft files. Everything goes through the
 panel API, so all the hardened lifecycle logic stays in one place. It talks to the panel over
 **localhost**, which skips TLS and the public proxy entirely — the bot keeps working even when
-`panel.sebkucera.dev` is down.
+`panel.sebthe.dev` is down.
 
 ## Creating the bot in Discord
 

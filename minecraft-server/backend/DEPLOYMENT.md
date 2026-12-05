@@ -134,7 +134,7 @@ sudo systemctl reload nginx
 
 ```bash
 # Get SSL certificate
-sudo certbot --nginx -d panel.sebkucera.dev
+sudo certbot --nginx -d panel.sebthe.dev
 
 # Follow prompts and select "2" to redirect HTTP to HTTPS
 ```
@@ -160,10 +160,10 @@ sudo systemctl status panel
 sudo systemctl status nginx
 
 # Test API health
-curl https://panel.sebkucera.dev/
+curl https://panel.sebthe.dev/
 
 # Test login
-curl -X POST https://panel.sebkucera.dev/auth/login \
+curl -X POST https://panel.sebthe.dev/auth/login \
   -H "Content-Type: application/json" \
   -d '{"username":"admin","password":"your-password"}'
 ```
@@ -173,8 +173,8 @@ curl -X POST https://panel.sebkucera.dev/auth/login \
 Update your Next.js frontend `.env.local`:
 
 ```env
-NEXT_PUBLIC_API_URL=https://panel.sebkucera.dev
-NEXT_PUBLIC_WS_URL=wss://panel.sebkucera.dev
+NEXT_PUBLIC_API_URL=https://panel.sebthe.dev
+NEXT_PUBLIC_WS_URL=wss://panel.sebthe.dev
 ```
 
 ## Maintenance Commands

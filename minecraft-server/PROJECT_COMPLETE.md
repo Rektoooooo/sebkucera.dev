@@ -117,10 +117,10 @@ sudo nano /srv/panel/.env
 # Set PANEL_USER and PANEL_PASS
 
 # Configure SSL
-sudo certbot --nginx -d panel.sebkucera.dev
+sudo certbot --nginx -d panel.sebthe.dev
 
 # Test
-curl https://panel.sebkucera.dev/
+curl https://panel.sebthe.dev/
 ```
 
 ### 2. Frontend (Local or Deploy to Vercel)
@@ -159,7 +159,7 @@ vercel deploy
 ### Backend
 ```bash
 cd /srv/panel
-bash test_api.sh https://panel.sebkucera.dev admin your-password
+bash test_api.sh https://panel.sebthe.dev admin your-password
 ```
 
 Should see:

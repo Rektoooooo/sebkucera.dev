@@ -72,7 +72,7 @@ minecraft-server/
 - Python 3.11+
 - Minecraft server at `/minecraft`
 - Screen installed
-- Domain pointed to server (e.g., `panel.sebkucera.dev`)
+- Domain pointed to server (e.g., `panel.sebthe.dev`)
 
 **Local (Frontend):**
 - Node.js 18+
@@ -94,12 +94,12 @@ sudo bash install.sh
 
 3. **Configure SSL:**
 ```bash
-sudo certbot --nginx -d panel.sebkucera.dev
+sudo certbot --nginx -d panel.sebthe.dev
 ```
 
 4. **Test:**
 ```bash
-curl https://panel.sebkucera.dev/
+curl https://panel.sebthe.dev/
 ```
 
 See [`backend/DEPLOYMENT.md`](backend/DEPLOYMENT.md) for detailed instructions.
@@ -116,8 +116,8 @@ npm install
 ```bash
 cp .env.example .env.local
 # Edit .env.local and set:
-# NEXT_PUBLIC_API_URL=https://panel.sebkucera.dev
-# NEXT_PUBLIC_WS_URL=wss://panel.sebkucera.dev
+# NEXT_PUBLIC_API_URL=https://panel.sebthe.dev
+# NEXT_PUBLIC_WS_URL=wss://panel.sebthe.dev
 ```
 
 3. **Run development server:**
@@ -151,8 +151,8 @@ MC_ADDR=178.17.3.31:25565
 
 Create `mc-panel/.env.local`:
 ```env
-NEXT_PUBLIC_API_URL=https://panel.sebkucera.dev
-NEXT_PUBLIC_WS_URL=wss://panel.sebkucera.dev
+NEXT_PUBLIC_API_URL=https://panel.sebthe.dev
+NEXT_PUBLIC_WS_URL=wss://panel.sebthe.dev
 ```
 
 ## 🌐 Architecture
@@ -305,11 +305,11 @@ This is a personal project, but suggestions and improvements are welcome!
 For issues or questions:
 1. Check the deployment documentation
 2. Review logs: `sudo journalctl -u panel -f`
-3. Test API manually: `curl https://panel.sebkucera.dev/`
+3. Test API manually: `curl https://panel.sebthe.dev/`
 
 ---
 
 **Built with ❤️ for Minecraft server administrators**
 
-Deployed at: `https://panel.sebkucera.dev`
+Deployed at: `https://panel.sebthe.dev`
 Server: `178.17.3.31:25565`

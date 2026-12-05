@@ -74,7 +74,7 @@ class Config:
         self.public_address = os.getenv("MC_PUBLIC_ADDRESS", "178.17.3.31")
         # Public https base of the panel, used for embed images (server icon)
         # and the live map link. Unlike panel_url this goes through the proxy.
-        self.panel_public_url = os.getenv("PANEL_PUBLIC_URL", "https://panel.sebkucera.dev")
+        self.panel_public_url = os.getenv("PANEL_PUBLIC_URL", "https://panel.sebthe.dev")
 
 
 def describe_status(status):
