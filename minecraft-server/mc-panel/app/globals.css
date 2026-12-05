@@ -3,32 +3,44 @@
 @tailwind utilities;
 
 /* Dark-only app: :root carries the dark values too, so nothing depends on
-   the .dark class being present. */
+   the .dark class being present. Neutral palette after shadcn/ui's dark
+   theme; green stays reserved for "online / success". */
 @layer base {
   :root,
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
-    --card: 240 8% 6%;
+    --card: 0 0% 7.5%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 8% 6%;
+    --popover: 0 0% 7.5%;
     --popover-foreground: 0 0% 98%;
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 3.7% 15.9%;
+    --primary: 0 0% 92%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
     --success: 142 71% 45%;
     --warning: 38 92% 50%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 217 91% 60%;
-    --radius: 0.5rem;
+    --border: 0 0% 15.5%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 45%;
+    --radius: 0.625rem;
+
+    /* Outer shell (sidebar + frame around the inset content panel). */
+    --sidebar: 0 0% 6%;
+    --sidebar-accent: 0 0% 12.5%;
+
+    /* Chart series. */
+    --chart-1: 142 66% 48%; /* players: grass green */
+    --chart-2: 217 91% 64%; /* cpu: blue */
+    --chart-3: 270 80% 70%; /* memory: violet */
+    --chart-4: 38 92% 56%;
+    --chart-5: 340 75% 60%;
   }
 
   * {
@@ -37,6 +49,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
 }
 

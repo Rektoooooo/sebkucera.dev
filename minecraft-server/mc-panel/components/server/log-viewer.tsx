@@ -1,16 +1,40 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDownToLine, Eraser, SendHorizonal } from 'lucide-react';
+import { ArrowDownToLine, ChevronRight, Eraser, SquareTerminal } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { api, WS_BASE_URL } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 
 const MAX_LINES = 1000;
+
+// "[14:38:23] [Server thread/INFO]: message" → dim prefix, coloured message.
+const LOG_PREFIX_RE = /^(\[[^\]]*\]\s*\[[^\]]*\]:?\s?)(.*)$/;
+
+function LogLine({ line }: { line: string }) {
+  const tone = line.startsWith('> ')
+    ? 'text-chart-2'
+    : /\/WARN\]|\bWARN\b/.test(line)
+      ? 'text-warning'
+      : /\/ERROR\]|\bERROR\b|Exception/.test(line)
+        ? 'text-red-400'
+        : 'text-zinc-300';
+  const m = LOG_PREFIX_RE.exec(line);
+  return (
+    <div className="whitespace-pre-wrap break-all">
+      {m ? (
+        <>
+          <span className="text-zinc-500">{m[1]}</span>
+          <span className={tone}>{m[2]}</span>
+        </>
+      ) : (
+        <span className={tone}>{line}</span>
+      )}
+    </div>
+  );
+}
 const MAX_RECONNECT_DELAY_MS = 30_000;
 
 type ConnState = 'connecting' | 'connected' | 'reconnecting';
@@ -181,83 +205,96 @@ export function LogViewer({ className }: { className?: string }) {
     }
   };
 
+  const connected = connState === 'connected';
+
   return (
-    <div className={cn('flex flex-col gap-3', className)}>
-      <div className="flex items-center justify-between">
+    <div className={cn('flex min-h-0 flex-col', className)}>
+      <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold">Live Console</span>
-          {connState === 'connected' ? (
-            <Badge variant="success">Connected</Badge>
-          ) : connState === 'reconnecting' ? (
-            <Badge variant="warning">Reconnecting…</Badge>
-          ) : (
-            <Badge variant="secondary">Connecting…</Badge>
-          )}
+          <SquareTerminal className="size-4 text-muted-foreground" />
+          <span className="text-sm font-medium">Console</span>
+          <span
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px]',
+              connected
+                ? 'bg-success/10 text-success'
+                : connState === 'reconnecting'
+                  ? 'bg-warning/10 text-warning'
+                  : 'bg-muted text-muted-foreground'
+            )}
+          >
+            <span
+              className={cn(
+                'size-1.5 rounded-full',
+                connected ? 'bg-success' : connState === 'reconnecting' ? 'bg-warning' : 'bg-muted-foreground'
+              )}
+            />
+            {connected ? 'Live' : connState === 'reconnecting' ? 'Reconnecting' : 'Connecting'}
+          </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <Button
-            variant={autoScroll ? 'secondary' : 'ghost'}
-            size="sm"
+            variant="ghost"
+            size="icon"
+            className={cn('size-8', autoScroll ? 'text-foreground' : 'text-muted-foreground')}
             onClick={toggleAutoScroll}
+            aria-pressed={autoScroll}
+            title={autoScroll ? 'Auto-scroll on' : 'Auto-scroll off'}
           >
             <ArrowDownToLine />
-            Auto-scroll
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => setLines([])}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8 text-muted-foreground"
+            onClick={() => setLines([])}
+            title="Clear"
+          >
             <Eraser />
-            Clear
           </Button>
         </div>
       </div>
 
-      <div
-        ref={scrollRef}
-        onScroll={handleScroll}
-        className="h-[380px] overflow-y-auto rounded-md border bg-black/60 p-3 font-mono text-xs leading-5"
-      >
-        {lines.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-muted-foreground">
-            No logs yet. Waiting for server output…
-          </div>
-        ) : (
-          lines.map((line, i) => (
-            <div
-              key={i}
-              className={cn(
-                'whitespace-pre-wrap break-all',
-                line.startsWith('> ')
-                  ? 'text-primary'
-                  : line.includes('WARN')
-                    ? 'text-[hsl(var(--warning))]'
-                    : line.includes('ERROR') || line.includes('Exception')
-                      ? 'text-red-400'
-                      : 'text-zinc-300'
-              )}
-            >
-              {line}
+      {/* The scroller is absolutely positioned so its content never sizes the
+          card: the console takes whatever height its grid row gives it
+          (never less than 420px) instead of growing with the log. */}
+      <div className="relative min-h-[420px] flex-1 bg-black/40">
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="absolute inset-0 overflow-y-auto px-4 py-3 font-mono text-[12px] leading-5"
+        >
+          {lines.length === 0 ? (
+            <div className="flex h-full items-center justify-center font-sans text-sm text-muted-foreground">
+              No output yet. Waiting for the server…
             </div>
-          ))
-        )}
+          ) : (
+            lines.map((line, i) => <LogLine key={i} line={line} />)
+          )}
+        </div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <span className="font-mono text-sm text-[hsl(var(--success))]">$</span>
-        <Input
+      <div className="flex items-center gap-2 border-t bg-background/40 px-3 py-2">
+        <ChevronRight className="size-4 shrink-0 text-success" />
+        <input
           value={command}
           onChange={(e) => setCommand(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Enter server command… (e.g. say Hello, list, time set day)"
-          className="font-mono"
-          disabled={connState !== 'connected'}
+          placeholder={connected ? 'Run a command… (say Hello, list, time set day) · ↑↓ history' : 'Console not connected'}
+          aria-label="Server command"
+          className="h-8 min-w-0 flex-1 bg-transparent font-mono text-[13px] outline-none placeholder:font-sans placeholder:text-muted-foreground disabled:opacity-50"
+          disabled={!connected}
         />
-        <Button onClick={sendCommand} loading={sending} disabled={connState !== 'connected'}>
-          <SendHorizonal />
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={sendCommand}
+          loading={sending}
+          disabled={!connected || !command.trim()}
+        >
           Send
         </Button>
       </div>
-      <p className="text-xs text-muted-foreground">
-        Use ↑/↓ to navigate command history
-      </p>
     </div>
   );
 }

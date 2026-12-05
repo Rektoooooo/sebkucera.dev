@@ -9,6 +9,7 @@ import hashlib
 import zipfile
 import shutil
 import threading
+from collections import deque
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -47,6 +48,8 @@ MC_DIR = Path(os.getenv("MC_DIR", "/minecraft"))
 MC_SCREEN = os.getenv("MC_SCREEN", "mc")
 MC_JAR = os.getenv("MC_JAR", "server.jar")
 MC_ADDR = os.getenv("MC_ADDR", "178.17.3.31:25565")
+# Address players type in the client; port omitted when it is the default.
+MC_PUBLIC_ADDRESS = os.getenv("MC_PUBLIC_ADDRESS") or (MC_ADDR[: -len(":25565")] if MC_ADDR.endswith(":25565") else MC_ADDR)
 MC_JAVA = os.getenv("MC_JAVA", "java")
 MC_JAVA_ARGS = os.getenv("MC_JAVA_ARGS", "-Xms6G -Xmx8G")
 MC_VERSION = os.getenv("PANEL_MC_VERSION", "26.2")
@@ -580,6 +583,59 @@ async def idle_stop_watcher() -> None:
         except Exception as e:
             print(f"Idle watcher error: {e}")
 
+METRICS_SAMPLE_SECONDS = 60
+metrics_history: deque = deque(maxlen=24 * 60)  # 24 h at 1/min
+
+def _cpu_busy_total() -> tuple[float, float]:
+    """
+    Cumulative (busy, total) CPU time, mirroring psutil's cpu_percent math.
+
+    Computing our own delta from cpu_times() means the sampler does not reset
+    the global psutil.cpu_percent(interval=None) baseline that /system/metrics
+    relies on.
+    """
+    t = psutil.cpu_times()
+    total = sum(t)
+    # guest time is already counted in user/nice
+    total -= getattr(t, "guest", 0.0)
+    total -= getattr(t, "guest_nice", 0.0)
+    busy = total - t.idle - getattr(t, "iowait", 0.0)
+    return busy, total
+
+async def metrics_sampler() -> None:
+    """Record CPU, memory and player count every METRICS_SAMPLE_SECONDS so the
+    dashboard can draw history charts as soon as it opens."""
+    prev_busy, prev_total = _cpu_busy_total()
+
+    while True:
+        try:
+            await asyncio.sleep(METRICS_SAMPLE_SECONDS)
+
+            busy, total = _cpu_busy_total()
+            d_total = total - prev_total
+            cpu = 0.0 if d_total <= 0 else (busy - prev_busy) / d_total * 100
+            cpu = round(max(0.0, min(100.0, cpu)), 1)
+            prev_busy, prev_total = busy, total
+
+            mem = psutil.virtual_memory().percent
+            online = await is_port_open()
+            players = None
+            if online:
+                count = await get_player_count()
+                players = count["online"] if count else None
+
+            metrics_history.append({
+                "t": int(time.time()),
+                "cpu": cpu,
+                "mem": round(mem, 1),
+                "online": online,
+                "players": players,
+            })
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            print(f"Metrics sampler error: {e}")
+
 @app.on_event("startup")
 async def on_startup() -> None:
     psutil.cpu_percent(interval=None)  # prime; first call always returns 0.0
@@ -588,6 +644,7 @@ async def on_startup() -> None:
         stale.unlink(missing_ok=True)
     asyncio.create_task(backup_scheduler())
     asyncio.create_task(idle_stop_watcher())
+    asyncio.create_task(metrics_sampler())
 
 @app.on_event("shutdown")
 async def on_shutdown() -> None:
@@ -775,6 +832,18 @@ def collect_metrics() -> dict:
 @app.get("/system/metrics")
 async def system_metrics(username: str = Depends(verify_token)):
     return await asyncio.to_thread(collect_metrics)
+
+@app.get("/system/metrics/history")
+async def system_metrics_history(
+    hours: int = Query(24, ge=1, le=24),
+    username: str = Depends(verify_token),
+):
+    """Samples taken every METRICS_SAMPLE_SECONDS since the panel started (max 24 h)."""
+    cutoff = time.time() - hours * 3600
+    return {
+        "intervalSeconds": METRICS_SAMPLE_SECONDS,
+        "points": [p for p in metrics_history if p["t"] >= cutoff],
+    }
 
 # =====================================================================
 # Players
@@ -1619,6 +1688,7 @@ async def root():
         "version": "2.0",
         "mcVersion": MC_VERSION,
         "loader": "fabric",
+        "address": MC_PUBLIC_ADDRESS,
     }
 
 if __name__ == "__main__":

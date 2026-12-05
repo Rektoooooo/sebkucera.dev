@@ -10,7 +10,6 @@ import {
   Map,
   Menu,
   Package,
-  Server,
   Settings2,
   Users,
 } from 'lucide-react';
@@ -18,40 +17,148 @@ import {
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth-context';
 import { useServerStatus } from '@/lib/server-status-context';
+import { usePanelInfo } from '@/lib/use-panel-info';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { ServerIcon } from '@/components/server/server-icon';
 
-const NAV_ITEMS = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/map', label: 'Map', icon: Map },
-  { href: '/players', label: 'Players', icon: Users },
-  { href: '/mods', label: 'Mods', icon: Package },
-  { href: '/backups', label: 'Backups', icon: Archive },
-  { href: '/settings', label: 'Settings', icon: Settings2 },
+const NAV_GROUPS = [
+  {
+    label: 'Server',
+    items: [
+      { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { href: '/map', label: 'Map', icon: Map },
+      { href: '/players', label: 'Players', icon: Users },
+    ],
+  },
+  {
+    label: 'Manage',
+    items: [
+      { href: '/mods', label: 'Mods', icon: Package },
+      { href: '/backups', label: 'Backups', icon: Archive },
+      { href: '/settings', label: 'Settings', icon: Settings2 },
+    ],
+  },
 ];
 
-function StatusPill() {
-  const { status } = useServerStatus();
+const ALL_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+
+function Brand() {
+  const info = usePanelInfo();
   return (
-    <div className="flex items-center gap-2 rounded-md border px-3 py-2 text-xs">
-      <span
-        className={cn(
-          'h-2 w-2 shrink-0 rounded-full',
-          status?.online
-            ? 'bg-[hsl(var(--success))] shadow-[0_0_6px_hsl(var(--success))]'
-            : 'bg-destructive'
+    <div className="flex items-center gap-3 px-2">
+      <ServerIcon className="size-9" />
+      <div className="min-w-0 leading-tight">
+        <div className="truncate text-sm font-semibold">Minecraft Server</div>
+        <div className="truncate text-xs text-muted-foreground">
+          {info ? `${capitalize(info.loader)} ${info.mcVersion}` : 'Control panel'}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function capitalize(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** Shared nav content for the desktop sidebar and the mobile drawer. */
+function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const { logout } = useAuth();
+
+  return (
+    <div className="flex h-full flex-col gap-6 px-3 py-4">
+      <Brand />
+
+      <nav className="flex flex-1 flex-col gap-5">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.label} className="flex flex-col gap-0.5">
+            <div className="px-2 pb-1 text-xs font-medium text-muted-foreground/80">
+              {group.label}
+            </div>
+            {group.items.map(({ href, label, icon: Icon }) => {
+              const active = pathname === href;
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={onNavigate}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex h-9 items-center gap-2.5 rounded-md px-2 text-sm transition-colors',
+                    active
+                      ? 'bg-sidebar-accent font-medium text-foreground'
+                      : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground'
+                  )}
+                >
+                  <Icon className="size-4" />
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+      </nav>
+
+      <div className="flex items-center gap-3 rounded-lg border bg-background/40 p-2">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-accent text-xs font-semibold">
+          A
+        </div>
+        <div className="min-w-0 flex-1 leading-tight">
+          <div className="truncate text-sm font-medium">admin</div>
+          <div className="truncate text-xs text-muted-foreground">Signed in</div>
+        </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-8 text-muted-foreground"
+          onClick={logout}
+          aria-label="Log out"
+          title="Log out"
+        >
+          <LogOut />
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** Desktop sidebar — hidden on small screens (the top bar's menu opens it). */
+export function Sidebar() {
+  return (
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 lg:block">
+      <SidebarNav />
+    </aside>
+  );
+}
+
+function StatusIndicator() {
+  const { status } = useServerStatus();
+  const online = status?.online === true;
+
+  return (
+    <div className="flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs">
+      <span className="relative flex size-2">
+        {online && (
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
         )}
-      />
+        <span
+          className={cn(
+            'relative inline-flex size-2 rounded-full',
+            status === null ? 'bg-muted-foreground' : online ? 'bg-success' : 'bg-destructive'
+          )}
+        />
+      </span>
       {status === null ? (
         <span className="text-muted-foreground">Checking…</span>
-      ) : status.online ? (
-        <span>
+      ) : online ? (
+        <span className="font-medium">
           Online
           {status.players && (
-            <span className="text-muted-foreground">
+            <span className="font-normal tabular-nums text-muted-foreground">
               {' '}
-              · {status.players.online}/{status.players.max} players
+              · {status.players.online}/{status.players.max}
             </span>
           )}
         </span>
@@ -62,117 +169,37 @@ function StatusPill() {
   );
 }
 
-function Brand() {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-        <Server className="h-5 w-5 text-primary-foreground" />
-      </div>
-      <div className="leading-tight">
-        <div className="text-sm font-semibold">MC Panel</div>
-        <div className="text-xs text-muted-foreground">Server Control</div>
-      </div>
-    </div>
-  );
-}
-
-/** Shared nav content used by the desktop sidebar and the mobile drawer. */
-function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
-  const { logout } = useAuth();
-
-  return (
-    <div className="flex h-full flex-col">
-      <div className="px-5 py-5">
-        <Brand />
-      </div>
-
-      <div className="mx-5 mb-4">
-        <StatusPill />
-      </div>
-
-      <Separator />
-
-      <nav className="flex-1 space-y-1 p-3">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-          const active = pathname === href;
-          return (
-            <Link
-              key={href}
-              href={href}
-              onClick={onNavigate}
-              className={cn(
-                'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
-                active
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-              )}
-            >
-              <Icon className="h-4 w-4" />
-              {label}
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="border-t p-3">
-        <Button
-          variant="ghost"
-          className="w-full justify-start gap-3 text-muted-foreground"
-          onClick={logout}
-        >
-          <LogOut className="h-4 w-4" />
-          Logout
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-/** Desktop sidebar — hidden on small screens. */
-export function Sidebar() {
-  return (
-    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r bg-card lg:block">
-      <SidebarNav />
-    </aside>
-  );
-}
-
-/** Mobile top bar with a hamburger that opens the nav in a drawer. */
-export function MobileTopbar() {
+/** Top bar of the inset content panel: menu (mobile), page title, live status. */
+export function Topbar() {
   const [open, setOpen] = useState(false);
-  const { status } = useServerStatus();
+  const pathname = usePathname();
+  const title = ALL_ITEMS.find((item) => item.href === pathname)?.label ?? '';
 
   return (
-    <header className="sticky top-0 z-40 flex items-center gap-3 border-b bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/70 lg:rounded-t-xl lg:px-6">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label="Open menu">
-            <Menu className="h-5 w-5" />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="-ml-2 size-8 lg:hidden"
+            aria-label="Open menu"
+          >
+            <Menu />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-72 p-0">
+        <SheetContent side="left" className="w-72 bg-sidebar p-0">
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SidebarNav onNavigate={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
 
-      <Brand />
+      <div className="mr-1 h-4 w-px bg-border lg:hidden" />
+      <h1 className="text-sm font-medium">{title}</h1>
 
-      <span
-        className={cn(
-          'ml-auto flex items-center gap-1.5 text-xs',
-          status?.online ? 'text-[hsl(var(--success))]' : 'text-muted-foreground'
-        )}
-      >
-        <span
-          className={cn(
-            'h-2 w-2 rounded-full',
-            status?.online ? 'bg-[hsl(var(--success))]' : 'bg-destructive'
-          )}
-        />
-        {status === null ? '…' : status.online ? (status.players ? `${status.players.online}/${status.players.max}` : 'Online') : 'Offline'}
-      </span>
+      <div className="ml-auto">
+        <StatusIndicator />
+      </div>
     </header>
   );
 }

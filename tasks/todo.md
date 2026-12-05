@@ -327,3 +327,21 @@ Shipped a complete light-mode rebuild ("editorial paper" direction):
 - Verified from outside: TLS cert valid, `GET /` 200, CORS preflight + real responses carry `https://sebthe.dev`, `/ws/logs` upgrades (101), `/map/` 200 with no frame-blocking headers, live login chunk references `panel.sebthe.dev`.
 - Not verified: an interactive login in the browser (the user's credentials). Home resolver 192.168.0.109 cached NXDOMAIN (negative TTL 3601s), so the panel won't load on the home network until that expires.
 - Restart hang: root cause was a restart during a backup — the zip worker thread blocked interpreter exit until SIGKILL (90s), leaving a 658 MB `.part`. Fixed: shutdown flag aborts the zip between files, stale `.part` files are cleaned at startup, an aborted scheduled backup does not mark the day done, and save-on now runs even if the flush wait is cancelled. Verified live: restart mid-backup 0.4s, no `.part`, saving re-enabled.
+
+# Minecraft panel dashboard redesign — "shadcn plus" (2026-12-05)
+
+Plan: ~/.claude/plans/majestic-inventing-gizmo-of-062c446a-ef07-4fe5-b0b4-efeb44238dd9.md (approved).
+- [x] Backend: 60s metrics sampler (cpu/mem/players, 24h in-memory) + `GET /system/metrics/history` + `address` in `GET /`; deploy first so history accrues.
+- [x] Frontend deps: `geist`, `recharts@^2.15`; build check on Next 14.
+- [x] Theme: shadcn neutral dark tokens, chart-1..5, Geist fonts; primary goes neutral app-wide.
+- [x] Shell: inset layout, restyled sidebar (server icon, grouped nav, footer), top bar.
+- [x] Dashboard: header w/ actions + copy address, 4 section cards, activity chart (players/cpu/mem × 1h/6h/24h), console, online now, recent activity, storage & backups.
+- [x] Verify: fixture replay Chromium + WebKit (1440/390), live check (dialogs open+cancel only), other pages, `npm run build`.
+- [x] Deploy frontend after user OK.
+
+## Review
+- Backend sampler + `/system/metrics/history` + `address` deployed first; 92 real samples by deploy time.
+- Verified with fixture replay (populated / empty / offline) in Chromium + WebKit at 1440 and 390 px, zero console errors; all other pages (login, players, mods, backups, settings, map) checked in both engines.
+- Real-data API check found two issues the fixtures hid: `/players/sessions` is newest-first (Recent activity now sorts itself), and CPU is host-wide (`/proc/stat` isn't virtualised in the LXC) — card/chart now say "host".
+- Header title is fixed "Minecraft Server" instead of the MOTD (current MOTD line 1 contains a slur).
+- Not verified: an interactive session with the real login in the browser pane (the pane closed before the user logged in).

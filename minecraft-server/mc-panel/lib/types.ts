@@ -85,6 +85,48 @@ export interface ScheduleConfig {
   lastRunResult: string | null;
 }
 
+/** GET / — public info about the panel and the Minecraft server. */
+export interface PanelInfo {
+  status: string;
+  version: string;
+  mcVersion: string;
+  loader: string;
+  address?: string;
+}
+
+/** One sample from the backend's 60 s metrics sampler. */
+export interface MetricsHistoryPoint {
+  t: number; // unix seconds
+  cpu: number;
+  mem: number;
+  online: boolean;
+  players: number | null;
+}
+
+export interface MetricsHistory {
+  intervalSeconds: number;
+  points: MetricsHistoryPoint[];
+}
+
+/**
+ * Session events carry the server's local wall-clock time without an offset.
+ * The server runs in UTC, so read them as UTC rather than browser-local.
+ */
+export function parseServerTime(at: string): Date {
+  return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(at) ? at : `${at}Z`);
+}
+
+export function timeAgo(date: Date, now: number = Date.now()): string {
+  const s = Math.max(0, Math.round((now - date.getTime()) / 1000));
+  if (s < 45) return 'just now';
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} h ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? 'yesterday' : `${d} days ago`;
+}
+
 export function formatBytes(bytes: number): string {
   if (!bytes) return "0 B";
   const units = ["B", "KB", "MB", "GB", "TB"];
