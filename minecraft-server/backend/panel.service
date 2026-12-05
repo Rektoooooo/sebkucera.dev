@@ -8,7 +8,9 @@ User=root
 WorkingDirectory=/srv/panel
 # Needs system paths too: the panel shells out to screen/pkill/java.
 Environment="PATH=/srv/panel/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-ExecStart=/srv/panel/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8081
+# --timeout-graceful-shutdown: browsers keep the map's live-update stream open
+# forever, so a restart would otherwise wait on it until systemd's SIGKILL.
+ExecStart=/srv/panel/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8081 --timeout-graceful-shutdown 5
 Restart=always
 RestartSec=10
 # Without this, restarting the panel would kill the Minecraft server too:

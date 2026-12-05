@@ -345,3 +345,17 @@ Plan: ~/.claude/plans/majestic-inventing-gizmo-of-062c446a-ef07-4fe5-b0b4-efeb44
 - Real-data API check found two issues the fixtures hid: `/players/sessions` is newest-first (Recent activity now sorts itself), and CPU is host-wide (`/proc/stat` isn't virtualised in the LXC) — card/chart now say "host".
 - Header title is fixed "Minecraft Server" instead of the MOTD (current MOTD line 1 contains a slur).
 - Not verified: an interactive session with the real login in the browser pane (the pane closed before the user logged in).
+
+# Christmas world on Minecraft 26.3 (2026-12-05)
+
+- [x] Backup: `backups/pre-christmas-2026-12-05.zip` (panel format, 1458/1458 entries, CRC OK, sha256 5035ebaf…) + copy at `~/Backups/minecraft/` on the M5 (hash match).
+- [x] Old world renamed `world-survival-26.2/` (size unchanged); its BlueMap tiles at `/minecraft/bluemap-survival-26.2/`; 26.2 `server.jar`/`mods`/`config` at `/minecraft/rollback-26.2/`.
+- [x] Server → 26.3 / Fabric loader 0.20.1; 31 mods updated + Snowy Weather, Snowy Biomes: Enhanced, Snow Under Trees (+Forge Config API Port), Snowballs Freeze Mobs, Useful Snow Golems, Ledger, Clumps (all SHA-512 verified, server-side only). `PANEL_MC_VERSION=26.3`.
+- [x] New world generated (boot 9.6 s, 0 errors), 22 datapacks enabled, Chunky radius 1000 done (16,129 chunks, 8.5 min), BlueMap rendering.
+
+## Review
+- EverChristmas fails on 26.3 (structure spawn_overrides schema change) → fallback Snowy Weather, as planned. Jar parked in `staging-26.3/`.
+- Spawn is a plains biome and renders fully snow-covered on BlueMap.
+- Fixed after: `stop_server` now waits for the java process to exit (save completes; tested — log ends with the Ledger flush, level.dat written). Also fixed a second restart-hang cause: open BlueMap SSE streams (async relay + uvicorn `--timeout-graceful-shutdown 5`; restart with a stream open 5.3 s, was 90 s).
+- Found: `/root/panel.py` logs in per call; looping it hits the 5/min login limiter on 127.0.0.1 (shared with the Discord bot).
+- Not verified: a vanilla 26.3 client joining (needs the user's Minecraft account).

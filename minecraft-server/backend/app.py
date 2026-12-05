@@ -13,6 +13,7 @@ from collections import deque
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
+from urllib.parse import urlsplit
 
 import jwt
 import psutil
@@ -275,43 +276,61 @@ async def start_server() -> bool:
         print(f"Error starting server: {e}")
         return False
 
+# How long a clean "stop" may take to save the world and exit on its own.
+STOP_SAVE_TIMEOUT = 180
+
+def _java_pattern() -> str:
+    # Anchored on the java binary: the SCREEN wrapper's command line also
+    # contains "java ... -jar server.jar" and must not count as the server.
+    return f"^{re.escape(MC_JAVA)} .*-jar {re.escape(MC_JAR)}"
+
+async def is_java_running() -> bool:
+    proc = await asyncio.create_subprocess_exec(
+        "pgrep", "-f", _java_pattern(), stdout=asyncio.subprocess.DEVNULL
+    )
+    return await proc.wait() == 0
+
+async def wait_for_java_exit(timeout: float) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if not await is_java_running():
+            return True
+        await asyncio.sleep(1)
+    return not await is_java_running()
+
+async def signal_java(signal_name: str) -> None:
+    proc = await asyncio.create_subprocess_exec(
+        "pkill", f"-{signal_name}", "-f", _java_pattern()
+    )
+    await proc.wait()
+
 async def stop_server(reason: str = "manual") -> bool:
     global last_stop_reason
-    if not await is_port_open():
+    if not await is_port_open() and not await is_java_running():
         return True
     try:
         await send_console_raw("stop")
 
-        for _ in range(30):
-            await asyncio.sleep(1)
-            if not await is_port_open():
-                break
+        # Minecraft closes the game port at the START of shutdown and only
+        # then saves chunks, so wait for the JVM itself to exit. Killing the
+        # screen session once the port closed used to cut saves short.
+        if not await wait_for_java_exit(STOP_SAVE_TIMEOUT):
+            print(f"Server did not exit within {STOP_SAVE_TIMEOUT}s of 'stop'; sending SIGTERM")
+            # SIGTERM still runs Minecraft's shutdown hook, which saves.
+            await signal_java("TERM")
+            if not await wait_for_java_exit(60):
+                print("Server ignored SIGTERM; sending SIGKILL")
+                await signal_java("KILL")
+                await wait_for_java_exit(10)
 
-        if await is_port_open():
-            proc = await asyncio.create_subprocess_exec(
-                "pkill", "-f", f"java.*{MC_JAR}"
-            )
-            await proc.wait()
-            await asyncio.sleep(2)
-
+        # Normally already gone: java was the screen session's only process.
         if await is_screen_running():
             proc = await asyncio.create_subprocess_exec(
                 "screen", "-S", MC_SCREEN, "-X", "quit"
             )
             await proc.wait()
 
-        # The JVM holds world/session.lock for a few seconds after the port
-        # closes; starting again too early fails with "already locked".
-        for _ in range(15):
-            proc = await asyncio.create_subprocess_exec(
-                "pgrep", "-f", f"java.*{MC_JAR}",
-                stdout=asyncio.subprocess.DEVNULL,
-            )
-            if await proc.wait() != 0:
-                break  # java is fully gone
-            await asyncio.sleep(1)
-
-        stopped = not await is_port_open()
+        stopped = not await is_java_running() and not await is_port_open()
         if stopped:
             last_stop_reason = reason
         return stopped
@@ -1603,6 +1622,52 @@ async def map_root():
     # Trailing slash matters: dynmap's index.html uses relative asset paths.
     return RedirectResponse(url="/map/")
 
+async def _stream_sse(path: str, query: str):
+    """Relay BlueMap's never-ending Server-Sent Events stream.
+
+    Plain asyncio streams rather than urllib in a worker thread: the relay is
+    cancelled the moment the browser leaves or the panel shuts down (a thread
+    blocked in read() used to hold panel restarts until systemd's SIGKILL),
+    and an open map tab no longer pins one of the shared threadpool workers.
+    """
+    url = urlsplit(MAP_URL)
+    host, port = url.hostname or "127.0.0.1", url.port or 80
+    target = f"/{path}" + (f"?{query}" if query else "")
+    try:
+        reader, writer = await asyncio.wait_for(asyncio.open_connection(host, port), 5)
+    except (OSError, asyncio.TimeoutError):
+        return  # map not running; the browser's EventSource retries by itself
+    try:
+        writer.write(
+            f"GET {target} HTTP/1.1\r\nHost: {host}:{port}\r\n"
+            "Accept: text/event-stream\r\nUser-Agent: mc-panel-proxy\r\n"
+            "Connection: close\r\n\r\n".encode()
+        )
+        await writer.drain()
+        if b" 200 " not in await reader.readline():
+            return
+        chunked = False
+        while (line := await reader.readline()) not in (b"\r\n", b"\n", b""):
+            name, _, value = line.partition(b":")
+            if name.strip().lower() == b"transfer-encoding" and b"chunked" in value.lower():
+                chunked = True
+        if not chunked:
+            while chunk := await reader.read(8192):
+                yield chunk
+            return
+        # BlueMap answers with Transfer-Encoding: chunked; pass on the payload.
+        while True:
+            size_line = await reader.readline()
+            size = int(size_line.split(b";", 1)[0].strip() or b"0", 16)
+            if size == 0:
+                return
+            yield await reader.readexactly(size)
+            await reader.readexactly(2)  # CRLF that closes each chunk
+    except (OSError, ValueError, asyncio.IncompleteReadError):
+        return
+    finally:
+        writer.close()
+
 @app.get("/map/{path:path}")
 async def map_proxy(request: Request, path: str = ""):
     from urllib.error import HTTPError, URLError
@@ -1615,23 +1680,8 @@ async def map_proxy(request: Request, path: str = ""):
     # Events stream. That response never ends, so it must be streamed through
     # chunk by chunk — buffering it kills live updates entirely.
     if path.endswith("live/sse"):
-        def event_stream():
-            req = UrlRequest(target, headers={
-                "User-Agent": "mc-panel-proxy",
-                "Accept": "text/event-stream",
-            })
-            try:
-                with urlopen(req, timeout=300) as resp:
-                    while True:
-                        chunk = resp.read1(8192)
-                        if not chunk:
-                            break
-                        yield chunk
-            except Exception:
-                return  # browser EventSource auto-reconnects
-
         return StreamingResponse(
-            event_stream(),
+            _stream_sse(path, query),
             media_type="text/event-stream",
             headers={
                 "Cache-Control": "no-store",
