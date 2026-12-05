@@ -311,3 +311,19 @@ Shipped a complete light-mode rebuild ("editorial paper" direction):
   /studio, /trefa, and all legacy demo paths still serve.
 - Verified in Playwright at 1440px and 390px; all images load; eggs tested.
 - Not committed — awaiting user go-ahead.
+
+# Minecraft panel outage (2026-12-05)
+
+- [x] Diagnose: `sebkucera.dev` expired (NXDOMAIN at the .dev registry) → `panel.sebkucera.dev` dead; CT 106 stopped since an abrupt stop on 2026-09-24 and `onboot` was off.
+- [x] CT 106 started, `onboot=1` set, M5 SSH key authorized (user ran it in the pve shell).
+- [x] Backend CORS → `https://sebthe.dev` / `www`; deployed (backup `/srv/panel/app.py.bak-2026-12-05`).
+- [x] Discord bot `PANEL_PUBLIC_URL` default → `panel.sebthe.dev`; deployed (backup `/srv/mcbot/bot.py.bak-2026-12-05`).
+- [x] Namecheap A record `panel` → 178.17.3.31.
+- [x] NPM proxy host #10 renamed to `panel.sebthe.dev`, new Let's Encrypt cert (expires 2027-03-05).
+- [x] Frontend rebuilt with `panel.sebthe.dev`, pushed (`7b90847`), live on Pages.
+- [x] Minecraft server started via panel API; 25565 reachable from the internet; BlueMap `/map/` 200.
+
+## Review
+- Verified from outside: TLS cert valid, `GET /` 200, CORS preflight + real responses carry `https://sebthe.dev`, `/ws/logs` upgrades (101), `/map/` 200 with no frame-blocking headers, live login chunk references `panel.sebthe.dev`.
+- Not verified: an interactive login in the browser (the user's credentials). Home resolver 192.168.0.109 cached NXDOMAIN (negative TTL 3601s), so the panel won't load on the home network until that expires.
+- Restart hang: root cause was a restart during a backup — the zip worker thread blocked interpreter exit until SIGKILL (90s), leaving a 658 MB `.part`. Fixed: shutdown flag aborts the zip between files, stale `.part` files are cleaned at startup, an aborted scheduled backup does not mark the day done, and save-on now runs even if the flush wait is cancelled. Verified live: restart mid-backup 0.4s, no `.part`, saving re-enabled.

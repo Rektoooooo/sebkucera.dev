@@ -8,6 +8,7 @@ import asyncio
 import hashlib
 import zipfile
 import shutil
+import threading
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
@@ -348,6 +349,15 @@ def clean_reason(reason: Optional[str]) -> Optional[str]:
 
 backup_lock = asyncio.Lock()
 
+# Set when the panel starts shutting down. The backup zip runs in a worker
+# thread that asyncio cannot cancel, and interpreter exit waits for it, so a
+# restart mid-backup used to hang until systemd's SIGKILL (90s) and leave a
+# half-written .part behind. The zip loop checks this between files.
+shutdown_requested = threading.Event()
+
+class BackupAborted(Exception):
+    """The panel is shutting down: the backup was abandoned, not failed."""
+
 DEFAULT_SCHEDULE = {
     "enabled": False,
     "time": "03:30",
@@ -379,6 +389,8 @@ def build_backup_zip(dest: Path) -> None:
                 if not d.is_dir():
                     continue
                 for path in sorted(d.rglob("*")):
+                    if shutdown_requested.is_set():
+                        raise BackupAborted("panel is shutting down")
                     if path.is_file():
                         zf.write(path, path.relative_to(MC_DIR))
             props = MC_DIR / "server.properties"
@@ -443,17 +455,20 @@ async def perform_backup(prefix: str = "") -> str:
         backup_path = backup_dir / backup_name
 
         live = await is_screen_running() and await is_port_open()
-        if live:
-            pos = log_position()
-            await send_console_raw("save-off")
-            await send_console_raw("save-all flush")
-            # The flush is done when the server logs "Saved the game". On the
-            # slow disk this can take a while; zip only after it (or after a
-            # generous timeout — a crash-consistent zip is still a backup).
-            flushed = await wait_for_log("Saved the game", timeout=120, start_pos=pos)
-            if not flushed:
-                print("WARNING: save-all flush not confirmed within 120s, zipping anyway")
+        # The try starts before save-off: if the flush wait below is cancelled
+        # (panel shutdown) the finally must still turn saving back on, or the
+        # server keeps running with world saving disabled.
         try:
+            if live:
+                pos = log_position()
+                await send_console_raw("save-off")
+                await send_console_raw("save-all flush")
+                # The flush is done when the server logs "Saved the game". On the
+                # slow disk this can take a while; zip only after it (or after a
+                # generous timeout — a crash-consistent zip is still a backup).
+                flushed = await wait_for_log("Saved the game", timeout=120, start_pos=pos)
+                if not flushed:
+                    print("WARNING: save-all flush not confirmed within 120s, zipping anyway")
             await asyncio.to_thread(build_backup_zip, backup_path)
         finally:
             if live:
@@ -492,6 +507,10 @@ async def backup_scheduler() -> None:
                 name = await perform_backup(prefix="auto_")
                 result = f"ok: {name}"
                 prune_auto_backups(int(config.get("retention", 7)))
+            except BackupAborted:
+                # Shutting down. Leave lastRunDate alone so the next panel
+                # process retries today's backup ~30s after it starts.
+                return
             except Exception as e:
                 detail = getattr(e, "detail", None) or str(e)
                 result = f"failed: {detail}"
@@ -564,8 +583,15 @@ async def idle_stop_watcher() -> None:
 @app.on_event("startup")
 async def on_startup() -> None:
     psutil.cpu_percent(interval=None)  # prime; first call always returns 0.0
+    # A crash or SIGKILL mid-backup leaves a half-written zip behind.
+    for stale in (MC_DIR / "backups").glob("*.zip.part"):
+        stale.unlink(missing_ok=True)
     asyncio.create_task(backup_scheduler())
     asyncio.create_task(idle_stop_watcher())
+
+@app.on_event("shutdown")
+async def on_shutdown() -> None:
+    shutdown_requested.set()  # makes a running backup zip abort promptly
 
 # =====================================================================
 # Auth endpoints
