@@ -30,15 +30,23 @@
     "store": true
   },
   "clawdisland": {
-    "version": "1.0.4",
-    "date": "2026-12-04",
-    "summary": "If Claude Code is running but the island stays empty, the island now tells you why, and it can install Claude Code's hooks with one click.",
-    "count": 5,
+    "version": "1.0.6",
+    "date": "2026-12-05",
+    "summary": "Removing Clawd Island from Settings now runs to the end, and the usage forecast no longer stacks its times on top of each other.",
+    "count": 7,
     "first": {
       "version": "1.0.0",
       "date": "2026-12-02"
     },
     "history": [
+      {
+        "version": "1.0.6",
+        "date": "2026-12-05"
+      },
+      {
+        "version": "1.0.5",
+        "date": "2026-12-05"
+      },
       {
         "version": "1.0.4",
         "date": "2026-12-04"
@@ -50,14 +58,6 @@
       {
         "version": "1.0.2",
         "date": "2026-12-03"
-      },
-      {
-        "version": "1.0.1",
-        "date": "2026-12-03"
-      },
-      {
-        "version": "1.0.0",
-        "date": "2026-12-02"
       }
     ],
     "url": "https://github.com/Rektoooooo/clawd-island-releases/releases"
