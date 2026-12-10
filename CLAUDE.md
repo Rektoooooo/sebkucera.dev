@@ -11,7 +11,7 @@ Personal portfolio, live at https://sebthe.dev. The current site is a React + Vi
 - The root `package.json` (Tailwind, three.js) belongs to an older version of the site.
 
 ## Stack and skills
-React 19, Vite 7, plain CSS (`site/src/index.css`), no UI libraries; always light mode. Content lives in `site/src/content.js` (`APPS`, `DISCOVER`, `NOTIFICATIONS`, `DOCK`, `ME`, `ABOUT`, `STACK`, ...). A new app needs a 256×256 icon `site/public/img/apps/<id>.webp`, screenshots `site/public/img/shots/<id>-<n>.webp` (phones ~560px wide, Mac ~1400px), an `APPS` entry and its id in `DISCOVER`; details in `HOW-TO-EDIT.md`. Link preview: `site/public/img/og.jpg` (1200×628).
+React 19, Vite 7, plain CSS (`site/src/index.css`), no UI libraries; always light mode. Content lives in `site/src/content.js` (`APPS`, `DISCOVER`, `NOTIFICATIONS`, `DOCK`, `ME`, `ABOUT`, `STACK`, ...). A new app needs a 256×256 icon `site/public/img/apps/<id>.webp`, screenshots `site/public/img/shots/<id>-<n>.webp` (phones ~560px wide; Mac apps get 1600×1000 App Store-style shots made with `site/screenshot-kit/`, see its README), an `APPS` entry and its id in `DISCOVER`; details in `HOW-TO-EDIT.md`. Link preview: `site/public/img/og.jpg` (1200×628).
 Skills: `frontend-design`, `vercel-react-best-practices`, `web-design-guidelines`, `visual-verify`; `seo` and the `seo-*` skills for marketing work.
 
 ## Deploy
