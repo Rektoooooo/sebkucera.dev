@@ -1,8 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import { APPS } from '../content'
 import github from '../data/github.json'
 import releases from '../data/releases.json'
 import { monthYear as month } from '../format'
 import { appHref } from '../hooks/useRoute'
+import { prefersStill } from '../hooks/useUnlock'
 import { GitHubMark } from './Icons'
 
 // A timeline built from real dates: joining GitHub, then each app's first release (or its launch date,
@@ -30,30 +32,80 @@ function milestones() {
 
 export default function Milestones() {
   const items = milestones()
+  const card = useRef(null)
+  const scroller = useRef(null)
+  // With reduced motion the row just opens on the newest launches and scrolls sideways by hand.
+  const [still] = useState(prefersStill)
+
+  // While the card sits in view, the mouse wheel or trackpad slides the row instead of the page: the
+  // page (and everything above and below the card) stays put until the row reaches its end, then
+  // scrolls on. Scrolling back up slides it back first. Eased, so wheel notches glide.
+  useEffect(() => {
+    const el = scroller.current
+    const max = () => el.scrollWidth - el.clientWidth
+    if (still) {
+      el.scrollLeft = max()
+      return
+    }
+    let current = el.scrollLeft
+    let goal = current
+    let frame = 0
+    const glide = () => {
+      const gap = goal - current
+      current = Math.abs(gap) < 0.5 ? goal : current + gap * 0.2
+      el.scrollLeft = current
+      frame = current === goal ? 0 : requestAnimationFrame(glide)
+    }
+    // In view: the whole card is on screen and its middle is above 60% of the window, so the slide
+    // starts once the card has come up a little, not the moment it appears.
+    const inView = () => {
+      const r = card.current.getBoundingClientRect()
+      return r.top >= 40 && r.bottom <= innerHeight - 8 && (r.top + r.bottom) / 2 <= innerHeight * 0.6
+    }
+    const onWheel = (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return // pinch-zoom and sideways swipes stay native
+      const room = max() // 0 on phones (a vertical list) or when every stop fits
+      if (!room || !inView()) return
+      if (!frame) current = goal = el.scrollLeft // pick up where a manual sideways scroll left it
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1)
+      if ((dy > 0 && goal >= room) || (dy < 0 && goal <= 0)) return // at an end: the page scrolls on
+      e.preventDefault()
+      goal = Math.min(room, Math.max(0, goal + dy))
+      if (!frame) frame = requestAnimationFrame(glide)
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      window.removeEventListener('wheel', onWheel)
+      cancelAnimationFrame(frame)
+    }
+  }, [still])
+
   return (
-    <div className="card milestones">
+    <div className="card milestones" ref={card}>
       <div className="eyebrow">Timeline</div>
       <h3>Shipped so far</h3>
-      <ol className="ms-list">
-        {items.map((m) => {
-          const body = (
-            <>
-              <span className="ms-dot" aria-hidden="true" />
-              <time dateTime={m.date}>{month(m.date)}</time>
-              {m.icon ? (
-                <img src={m.icon} alt="" width="44" height="44" />
-              ) : (
-                <span className="ms-gh" aria-hidden="true">
-                  <GitHubMark />
-                </span>
-              )}
-              <b>{m.title}</b>
-              <span className="ms-note">{m.note}</span>
-            </>
-          )
-          return <li key={m.key}>{m.href ? <a href={m.href}>{body}</a> : <div>{body}</div>}</li>
-        })}
-      </ol>
+      <div className="ms-scroll" ref={scroller} data-wheel={still ? undefined : ''}>
+        <ol className="ms-list">
+          {items.map((m) => {
+            const body = (
+              <>
+                <span className="ms-dot" aria-hidden="true" />
+                <time dateTime={m.date}>{month(m.date)}</time>
+                {m.icon ? (
+                  <img src={m.icon} alt="" width="44" height="44" />
+                ) : (
+                  <span className="ms-gh" aria-hidden="true">
+                    <GitHubMark />
+                  </span>
+                )}
+                <b>{m.title}</b>
+                <span className="ms-note">{m.note}</span>
+              </>
+            )
+            return <li key={m.key}>{m.href ? <a href={m.href}>{body}</a> : <div>{body}</div>}</li>
+          })}
+        </ol>
+      </div>
     </div>
   )
 }

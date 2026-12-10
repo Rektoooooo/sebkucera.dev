@@ -30,15 +30,19 @@
     "store": true
   },
   "clawdisland": {
-    "version": "1.0.6",
-    "date": "2026-12-05",
-    "summary": "Removing Clawd Island from Settings now runs to the end, and the usage forecast no longer stacks its times on top of each other.",
-    "count": 7,
+    "version": "1.0.7",
+    "date": "2026-12-09",
+    "summary": "With several sessions running, a plan or permission no longer slips by while you work in another app, and the finished pop-out no longer flashes while Claude is still working.",
+    "count": 8,
     "first": {
       "version": "1.0.0",
       "date": "2026-12-02"
     },
     "history": [
+      {
+        "version": "1.0.7",
+        "date": "2026-12-09"
+      },
       {
         "version": "1.0.6",
         "date": "2026-12-05"
@@ -54,24 +58,24 @@
       {
         "version": "1.0.3",
         "date": "2026-12-04"
-      },
-      {
-        "version": "1.0.2",
-        "date": "2026-12-03"
       }
     ],
     "url": "https://github.com/Rektoooooo/clawd-island-releases/releases"
   },
   "bow": {
-    "version": "0.2.4",
-    "date": "2026-11-30",
-    "summary": "Less memory for tabs you aren't using, and a way to see what each page uses.",
-    "count": 7,
+    "version": "0.2.5",
+    "date": "2026-12-09",
+    "summary": "Picture-in-picture no longer pushes Bow behind other apps.",
+    "count": 8,
     "first": {
       "version": "0.1.0",
       "date": "2026-10-28"
     },
     "history": [
+      {
+        "version": "0.2.5",
+        "date": "2026-12-09"
+      },
       {
         "version": "0.2.4",
         "date": "2026-11-30"
@@ -87,10 +91,6 @@
       {
         "version": "0.2.1",
         "date": "2026-11-27"
-      },
-      {
-        "version": "0.2.0",
-        "date": "2026-11-01"
       }
     ],
     "url": "https://github.com/Rektoooooo/bow/releases"

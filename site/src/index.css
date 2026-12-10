@@ -298,6 +298,7 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .bg-cc { background: radial-gradient(70% 60% at 50% 45%, #ff9d6e, transparent 75%), linear-gradient(160deg, #f0794a, #c9452a); }
 .bg-homerow { background: radial-gradient(55% 45% at 50% 58%, rgba(245, 165, 36, .42), transparent 72%), linear-gradient(160deg, #2b3147, #0c0f18); }
 .bg-clawd { background: radial-gradient(60% 50% at 50% 58%, rgba(232, 125, 92, .42), transparent 72%), linear-gradient(160deg, #3a2c28, #120e0d); }
+.bg-juice { background: radial-gradient(60% 50% at 50% 58%, rgba(52, 209, 98, .45), transparent 72%), linear-gradient(160deg, #1d3326, #0a120d); }
 .bg-airflow { background: radial-gradient(60% 50% at 50% 58%, rgba(190, 150, 255, .5), transparent 72%), linear-gradient(160deg, #6d5bd0, #2a2266); }
 .bg-stay { background: radial-gradient(60% 50% at 50% 50%, rgba(46, 230, 90, .38), transparent 70%), linear-gradient(160deg, #2a2b30, #111215); }
 
@@ -424,7 +425,14 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 /* timeline */
 .milestones { margin-top: 26px; padding: 26px 26px 22px; }
 .milestones h3 { margin: 4px 0 18px; font-family: var(--font-display); font-size: 25px; font-weight: 700; letter-spacing: -.025em; }
-.ms-list { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+/* One row of fixed-width stops that scrolls sideways once there are more than fit. Milestones.jsx turns
+   the wheel into that sideways scroll while the card is in view (data-wheel: no scrollbar needed); with
+   reduced motion a thin scrollbar stays. The edges fade so a cut-off stop reads as "more this way". The
+   4px top padding keeps the dots' rings from being clipped: overflow-x: auto clips vertically too. */
+.ms-scroll { margin: -4px -26px 0; padding: 4px 26px 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent); }
+.ms-scroll[data-wheel] { scrollbar-width: none; }
+.ms-scroll[data-wheel]::-webkit-scrollbar { display: none; }
+.ms-list { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: 18px; width: max-content; min-width: 100%; }
 .ms-list::before { content: ""; position: absolute; left: 6px; right: 6px; top: 5px; height: 2px; border-radius: 1px; background: linear-gradient(90deg, #b9a4ff, #ff9ccf 50%, #ffc58f); }
 .ms-list li > * { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 26px; border-radius: 12px; }
 .ms-list a:hover img { transform: translateY(-3px) rotate(-4deg); }
@@ -475,12 +483,14 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; margin-bottom: 18px; border-top: .5px solid var(--sep); }
 .sec-head h3 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -.025em; }
 .sec-head span { font-size: 15px; color: var(--text-2); }
-.mac { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.mac { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
 .mac .art { min-height: 400px; }
 .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
 .more .row { padding: 14px 0; border-top: .5px solid var(--sep); }
 .more .row::before { display: none; }
 .more .row:nth-child(-n+2) { border-top: 0; }
+.mac-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+.mac-rows .row:nth-child(3) { border-top: 0; }
 
 .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 15px; font-weight: 600; transition: background .2s, transform .2s var(--ease); }
 .btn-primary:hover { background: #0077ed; }
@@ -732,14 +742,16 @@ html.dock-away .dock:focus-within { transform: translate(-50%, 0); }
   .sites { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -18px; padding: 4px 18px 22px; scrollbar-width: none; }
   .sites::-webkit-scrollbar { display: none; }
   .sites > * { flex: 0 0 86%; scroll-snap-align: center; }
-  .more .row:nth-child(2) { border-top: .5px solid var(--sep); }
+  .more .row:nth-child(2), .mac-rows .row:nth-child(3) { border-top: .5px solid var(--sep); }
+  .mac-rows { margin-top: 4px; }
   .meet, .gh, .service { padding: 22px 20px; }
   .gh { margin-top: 20px; padding: 22px 18px 18px; border-radius: 22px; }
   .gh-total b { font-size: 50px; }
   .gh-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; width: 100%; }
   .gh-repos { grid-template-columns: minmax(0, 1fr); }
   .milestones { margin-top: 20px; padding: 22px 20px 18px; }
-  .ms-list { grid-auto-flow: row; gap: 4px; }
+  .ms-scroll { margin: 0; padding: 0; overflow: visible; mask-image: none; }
+  .ms-list { grid-auto-flow: row; grid-auto-columns: auto; gap: 4px; width: auto; }
   .ms-list::before { left: 5px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; background: linear-gradient(180deg, #b9a4ff, #ff9ccf 50%, #ffc58f); }
   .ms-list li > * { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 12px; padding: 8px 0 8px 26px; }
   .ms-dot { top: 22px; }

@@ -28,7 +28,8 @@ Everything you'd want to change lives in one file: **`site/src/content.js`**.
 - `SYSTEM_INFO`, `SPOTLIGHT_JOKES` — the easter eggs below.
 
 To add an app: put a 256×256 icon in `site/public/img/apps/<id>.webp`, screenshots in
-`site/public/img/shots/<id>-<n>.webp` (phones ~560px wide, Mac shots ~1400px wide), then add
+`site/public/img/shots/<id>-<n>.webp` (phones ~560px wide; Mac apps get 1600×1000 App Store-style shots
+made with `site/screenshot-kit/`, see its README), then add
 an entry to `APPS` and list its id in `DISCOVER`. An optional `secondary: { label, href }` adds
 a grey second button next to the blue one (Bow's "Website").
 

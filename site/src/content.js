@@ -65,6 +65,8 @@ export const SPOTLIGHT_JOKES = [
 
 // Screenshot helper: /img/shots/<app>-<n>.webp with its pixel size (prevents layout shift).
 const PHONE = [560, 1217]
+// Mac apps' App Store-style shots from site/screenshot-kit (16:10).
+const MAC = [1600, 1000]
 const shots = (id, count, size = PHONE) =>
   Array.from({ length: count }, (_, i) => ({ src: `/img/shots/${id}-${i + 1}.webp`, w: size[0], h: size[1] }))
 const gh = (repo) => `https://github.com/Rektoooooo/${repo}`
@@ -229,13 +231,7 @@ export const APPS = {
       { label: 'Clawd', value: '16', note: 'LED moods' },
     ],
     shotsKind: 'mac',
-    shots: [
-      { src: '/img/shots/clawdisland-1.webp', w: 1400, h: 519 },
-      { src: '/img/shots/clawdisland-2.webp', w: 1400, h: 1066 },
-      { src: '/img/shots/clawdisland-3.webp', w: 1100, h: 943 },
-      { src: '/img/shots/clawdisland-4.webp', w: 1400, h: 1254 },
-      { src: '/img/shots/clawdisland-5.webp', w: 880, h: 820 },
-    ],
+    shots: shots('clawdisland', 4, MAC),
     description: [
       'Clawd Island is a small black island around the camera at the top of your MacBook’s screen. It shows what every Claude Code session is doing, and Clawd, a little LED mascot, animates differently for each state: thinking, writing, waiting for you or done.',
       'When Claude asks a question, wants a permission or has a plan ready, it pops out of the island and you answer right there, with the diff in front of you. You can reply to a finished session, jump to its exact terminal tab with ⌃G, and keep an eye on your usage limits, all without switching windows.',
@@ -283,7 +279,7 @@ export const APPS = {
       { label: 'Built with', value: 'Electron', note: 'TypeScript' },
     ],
     shotsKind: 'mac',
-    shots: shots('bow', 5, [1400, 875]),
+    shots: shots('bow', 4, MAC),
     description: [
       'Bow is an open-source Mac browser in the spirit of Arc. Tabs live in a vertical sidebar, Spaces keep work and life apart, and tabs you haven’t touched in a while tidy themselves away.',
       'Peek opens links in a preview, Split View puts two pages side by side, and the Command Bar (⌘T) gets you anywhere. It blocks ads and trackers, and it can import your Arc setup.',
@@ -322,7 +318,7 @@ export const APPS = {
       cta: 'TRY',
       bg: 'bg-airflow',
     },
-    row: 'Fan control with presets and a failsafe',
+    row: 'Fan control with a failsafe',
     strip: [
       { label: 'Price', value: '$4.99', note: '7-day free trial' },
       { label: 'One license', value: '3 Macs', note: 'Every account' },
@@ -330,14 +326,8 @@ export const APPS = {
       { label: 'Failsafe', value: '95 °C', note: 'Back to macOS' },
       { label: 'Lives in', value: 'Menu bar', note: 'No Dock icon' },
     ],
-    shotsKind: 'panel',
-    shots: [
-      { src: '/img/shots/airflow-1.webp', w: 560, h: 1093 },
-      { src: '/img/shots/airflow-2.webp', w: 560, h: 1095 },
-      { src: '/img/shots/airflow-3.webp', w: 1400, h: 1025 },
-      { src: '/img/shots/airflow-4.webp', w: 1400, h: 1025 },
-      { src: '/img/shots/airflow-5.webp', w: 1400, h: 1025 },
-    ],
+    shotsKind: 'mac',
+    shots: shots('airflow', 4, MAC),
     description: [
       'Airflow puts your Mac’s fans in the menu bar. Pick a preset (Auto, Full blast or one of your own), give each fan a fixed speed or a curve that follows the CPU, GPU or any other sensor, and watch live fan speeds and temperatures.',
       'It’s built so it can’t lock you out. One background helper owns the fans for every account on the Mac, every change is checked against what the fans actually do, and if the CPU or GPU stays at 95 °C while you’re holding a fan down, the fans go back to macOS. Hotkeys, Shortcuts and a command-line tool (airflowctl) are included.',
@@ -358,6 +348,51 @@ export const APPS = {
       ['Built with', 'Swift 6, SwiftUI'],
     ],
     links: [['Website', 'https://airflow.sebthe.dev']],
+  },
+
+  juice: {
+    name: 'Juice',
+    subtitle: 'The battery icon, opened up',
+    icon: '/img/apps/juice.webp',
+    launched: { date: '2026-12-09', note: 'Free, for Apple silicon Macs' },
+    action: { label: 'Download for Mac', href: 'https://juice.sebthe.dev/Juice.dmg' },
+    secondary: { label: 'Website', href: 'https://juice.sebthe.dev' },
+    card: {
+      eyebrow: 'Menu bar',
+      title: 'The battery icon, opened up',
+      tagline: 'Where the power goes, app by app, in watts',
+      cta: 'GET',
+      bg: 'bg-juice',
+    },
+    row: 'Where the power goes, app by app',
+    strip: [
+      { label: 'Price', value: 'Free', note: 'No account' },
+      { label: 'Requires', value: 'macOS 26', note: 'Apple silicon' },
+      { label: 'At idle', value: '0.0002 W', note: 'Itself' },
+      { label: 'Lives in', value: 'Menu bar', note: 'No Dock icon' },
+    ],
+    shotsKind: 'mac',
+    shots: shots('juice', 2, MAC),
+    description: [
+      'Juice takes the place of Apple’s battery icon with one that looks the same, pixel for pixel. Click it and a Liquid Glass panel opens with the time left, how many watts the adapter gives, how much the Mac uses and how much goes into the battery.',
+      'Below that, every app’s energy in watts over the last 10 seconds (or since you unplugged), a battery chart for the last hour or day with charging shaded green, and your battery’s health. You can switch Energy Mode right there, and Juice tells you when the battery reaches your charge limit, runs low, or an app is draining it.',
+    ],
+    features: [
+      'Looks exactly like Apple’s battery icon',
+      'Power flow: adapter, Mac and battery, in watts',
+      'Per-app energy, now or since unplugged',
+      'Battery chart for 1 h or 24 h',
+      'Health: capacity and cycle count',
+      'Energy Mode from the panel, plus 3 notifications',
+    ],
+    info: [
+      ['Category', 'Utilities'],
+      ['Compatibility', 'macOS 26 or later, Apple silicon'],
+      ['Price', 'Free, no account'],
+      ['Updates', 'Inside the app, with Sparkle'],
+      ['Built with', 'Swift 6, SwiftUI, AppKit'],
+    ],
+    links: [['Website', 'https://juice.sebthe.dev']],
   },
 
   'cc-settings': {
@@ -381,10 +416,7 @@ export const APPS = {
       { label: 'Install', value: 'brew', note: 'or DMG' },
     ],
     shotsKind: 'mac',
-    shots: [
-      { src: '/img/shots/cc-settings-1.webp', w: 1400, h: 960 },
-      { src: '/img/shots/cc-settings-2.webp', w: 1400, h: 786 },
-    ],
+    shots: shots('cc-settings', 1, MAC),
     description: [
       'CC Settings is a native Mac app for managing Claude Code, so you never have to hand-edit its JSON again. It covers settings, permissions, hooks, MCP servers, skills, commands, agents and CLAUDE.md files, with profiles you can switch between and per-project overrides.',
       'Saves are instant and field-level, so it never overwrites keys it doesn’t know about. There’s also a session history browser, usage stats and global search.',
@@ -427,8 +459,8 @@ export const APPS = {
       { label: 'Requires', value: 'macOS 13', note: 'Apple silicon' },
       { label: 'Lives in', value: 'Menu bar', note: 'No Dock icon' },
     ],
-    shotsKind: 'panel',
-    shots: [{ src: '/img/shots/stayawake-1.webp', w: 560, h: 837 }],
+    shotsKind: 'mac',
+    shots: shots('stayawake', 1, MAC),
     description: [
       'Close your MacBook’s lid and it goes to sleep, whatever Claude Code was in the middle of. StayAwake fixes that from the menu bar: turn on Follow Claude Code and your Mac stays awake exactly while Claude is working, then sleeps again after five quiet minutes.',
       'Battery and thermal guards keep it safe, live bars show your 5-hour and 7-day usage, and quitting the app always restores normal sleep.',
@@ -757,8 +789,10 @@ Object.assign(APPS, {
 export const DISCOVER = {
   featured: 'drivepass',
   appStore: ['shadowlift', 'myhabitowl'],
-  mac: ['clawdisland', 'bow', 'cc-settings', 'airflow'],
-  more: ['stayawake', 'mealprepai', 'mycartally', 'applytailor', 'redstone'],
+  // The Mac section: three highlights as big cards, the other Mac apps as rows under them.
+  mac: ['clawdisland', 'bow', 'cc-settings'],
+  macRows: ['airflow', 'juice', 'stayawake'],
+  more: ['mealprepai', 'mycartally', 'applytailor', 'redstone'],
   // Websites: Home Row (Sebastian's own) plus sites built for clients.
   websites: ['homerow', 'trefa', 'b24', 'localcoder'],
 }
@@ -771,4 +805,4 @@ export const NOTIFICATIONS = [
 ]
 
 // The Dock (Mac): app ids, with null for a divider.
-export const DOCK = ['shadowlift', 'myhabitowl', 'drivepass', null, 'bow', 'cc-settings', 'airflow', 'stayawake']
+export const DOCK = ['shadowlift', 'myhabitowl', 'drivepass', null, 'bow', 'cc-settings', 'airflow', 'juice', 'stayawake']

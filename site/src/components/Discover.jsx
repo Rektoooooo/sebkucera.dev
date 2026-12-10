@@ -102,11 +102,16 @@ export default function Discover({ date, time }) {
       <section className="sec" id="mac">
         <div className="sec-head">
           <h3>For the Mac</h3>
-          <span>Two free, two with a free trial</span>
+          <span>Four free, two with a free trial</span>
         </div>
         <div className="mac">
           {DISCOVER.mac.map((id) => (
             <ArtCard key={id} id={id} center />
+          ))}
+        </div>
+        <div className="more mac-rows">
+          {DISCOVER.macRows.map((id) => (
+            <AppRow key={id} id={id} />
           ))}
         </div>
       </section>
