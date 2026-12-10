@@ -92,8 +92,12 @@ git pull         # the nightly refresh may have pushed since you last pulled
 cd site
 npm run deploy   # builds and copies the output to the repo root
 cd ..
-git add . && git commit -m "Update site" && git push
+git add site index.html favicon.svg assets img   # stage only the site, never `git add .`
+git status       # check nothing else is staged
+git commit -m "Update site" && git push
 ```
+
+Every committed file is public at `sebthe.dev/<path>`, so never commit notes, secrets or tool folders.
 
 GitHub Pages serves the repo root directly — `deploy` copies `index.html`,
 `assets/`, `img/`, and `favicon.svg` there and prunes old hashed bundles.
