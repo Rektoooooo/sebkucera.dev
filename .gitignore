@@ -11,3 +11,9 @@ __pycache__/
 .env
 .env.local
 site/dist/
+
+# Private notes and tool folders: Pages serves every tracked file
+tasks/
+.handoffs/
+.idea/
+.playwright-mcp/
