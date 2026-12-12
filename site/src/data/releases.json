@@ -1,8 +1,8 @@
 {
   "drivepass": {
-    "version": "1.1.1",
-    "date": "2026-11-30",
-    "summary": "New: DrivePass now comes in Vietnamese. The whole app, all 1,136 questions with explanations and the road sign catalogue. Switch in Settings.",
+    "version": "1.1.2",
+    "date": "2026-12-11",
+    "summary": "We corrected the explanations of 39 questions so they match the law and the pictures exactly.",
     "first": {
       "date": "2026-11-04"
     },
@@ -30,15 +30,19 @@
     "store": true
   },
   "clawdisland": {
-    "version": "1.0.7",
-    "date": "2026-12-09",
-    "summary": "With several sessions running, a plan or permission no longer slips by while you work in another app, and the finished pop-out no longer flashes while Claude is still working.",
-    "count": 8,
+    "version": "1.0.8",
+    "date": "2026-12-11",
+    "summary": "With several monitors, the island now stays where you put it, and Settings shows your displays the way System Settings does.",
+    "count": 9,
     "first": {
       "version": "1.0.0",
       "date": "2026-12-02"
     },
     "history": [
+      {
+        "version": "1.0.8",
+        "date": "2026-12-11"
+      },
       {
         "version": "1.0.7",
         "date": "2026-12-09"
@@ -53,10 +57,6 @@
       },
       {
         "version": "1.0.4",
-        "date": "2026-12-04"
-      },
-      {
-        "version": "1.0.3",
         "date": "2026-12-04"
       }
     ],
