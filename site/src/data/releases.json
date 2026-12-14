@@ -1,8 +1,8 @@
 {
   "drivepass": {
-    "version": "1.1.2",
-    "date": "2026-12-11",
-    "summary": "We corrected the explanations of 39 questions so they match the law and the pictures exactly.",
+    "version": "1.1.3",
+    "date": "2026-12-14",
+    "summary": "What's new in 1.1.3:",
     "first": {
       "date": "2026-11-04"
     },
@@ -30,15 +30,19 @@
     "store": true
   },
   "clawdisland": {
-    "version": "1.0.8",
-    "date": "2026-12-11",
-    "summary": "With several monitors, the island now stays where you put it, and Settings shows your displays the way System Settings does.",
-    "count": 9,
+    "version": "1.0.9",
+    "date": "2026-12-13",
+    "summary": "If you build iPhone apps, the island no longer gets stuck wide while the iOS Simulator runs.",
+    "count": 10,
     "first": {
       "version": "1.0.0",
       "date": "2026-12-02"
     },
     "history": [
+      {
+        "version": "1.0.9",
+        "date": "2026-12-13"
+      },
       {
         "version": "1.0.8",
         "date": "2026-12-11"
@@ -54,10 +58,6 @@
       {
         "version": "1.0.5",
         "date": "2026-12-05"
-      },
-      {
-        "version": "1.0.4",
-        "date": "2026-12-04"
       }
     ],
     "url": "https://github.com/Rektoooooo/clawd-island-releases/releases"
