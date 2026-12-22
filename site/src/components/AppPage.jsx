@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
-import { APPS, ME } from '../content'
+import { useEffect, useState } from 'react'
+import { APPS, ME, TINTS } from '../content'
 import releases from '../data/releases.json'
 import { fullDate as fmt } from '../format'
 import { goBack, switchApp } from '../hooks/useRoute'
 import { AppRow } from './Discover'
 import { I } from './Icons'
+import QuickLook from './QuickLook'
 
 const external = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -43,6 +44,7 @@ function WhatsNew({ rel }) {
 // An App Store–style product page. The real link only lives behind the big blue button.
 export default function AppPage({ id }) {
   const app = APPS[id]
+  const [peek, setPeek] = useState(null) // the screenshot open in Quick Look
   const client = app.kind === 'client'
   const others = Object.keys(APPS).filter((k) => k !== id && (APPS[k].kind === 'client') === client)
 
@@ -54,12 +56,11 @@ export default function AppPage({ id }) {
   }, [])
 
   return (
-    <article className="page" aria-labelledby="app-name">
+    <article className="page" aria-labelledby="app-name" style={{ '--tint': TINTS[id] ?? '#dfe3ff' }}>
       <nav className="page-nav">
         <button className="back" type="button" onClick={goBack}>
           <I name="chevLeft" />
-          <span className="desk-only">Discover</span>
-          <span className="phone-only">Today</span>
+          Today
         </button>
       </nav>
 
@@ -101,15 +102,9 @@ export default function AppPage({ id }) {
         <section className="gallery" data-kind={app.shotsKind} aria-label="Screenshots">
           <div className="gallery-track">
             {app.shots.map((s, i) => (
-              <img
-                key={s.src}
-                src={s.src}
-                width={s.w}
-                height={s.h}
-                alt={`${app.name} screenshot ${i + 1}`}
-                loading={i < 2 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
+              <button key={s.src} type="button" onClick={() => setPeek(i)} aria-label={`Open ${app.name} screenshot ${i + 1}`}>
+                <img src={s.src} width={s.w} height={s.h} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              </button>
             ))}
           </div>
         </section>
@@ -163,6 +158,7 @@ export default function AppPage({ id }) {
           ))}
         </div>
       </section>
+      {peek !== null && <QuickLook app={app} index={peek} setIndex={setPeek} onClose={() => setPeek(null)} />}
     </article>
   )
 }

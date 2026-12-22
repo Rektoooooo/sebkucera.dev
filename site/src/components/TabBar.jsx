@@ -1,5 +1,5 @@
 import { I } from './Icons'
-import { SECTIONS } from './Sidebar'
+import { SECTIONS } from '../sections'
 
 const TABS = SECTIONS.filter((s) => s.tab)
 

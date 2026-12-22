@@ -11,8 +11,14 @@ Rules the kit keeps:
 - A capture is never shown larger than its pixels. Frames render at 2×, so a capture can be at most half
   its pixel width in CSS px (the render stops with "UPSCALED" if one is).
 - Headlines only say what the app's README or website says.
-- Menu bar apps open from their own menu bar item. Clawd Island hangs from the top edge over the camera
-  cutout, as the real island does.
+- Menu bar apps open from their own menu bar item. Clawd Island is a Dynamic Island: it floats just
+  below the top edge, over the camera, never attached to it like a notch.
+
+## iPhone apps
+
+`phones.html` makes the posters for ShadowLift, MyHabitOwl and MealPrepAI (`.poster`, 420×912, converted to
+840×1824) and the bare transparent phones for the cards on Today (`.cut`, screenshot with
+`omitBackground: true`, into `../public/img/ios/`). DrivePass uses its own App Store posters.
 
 ## Remaking the shots
 

@@ -1,6 +1,6 @@
 # sebkucera.dev
 
-Personal portfolio, live at https://sebthe.dev. The current site is a React + Vite app in `site/` that looks like a Mac lock screen unlocking into an App Store window. Many old demo folders sit at the repo root.
+Personal portfolio, live at https://sebthe.dev. The current site is a React + Vite app in `site/` that looks like a Mac lock screen unlocking into a Mac desktop with an App Store window. Many old demo folders sit at the repo root.
 
 ## Build / run / test
 - Dev server: `cd site && npm install && npm run dev` (http://localhost:5173).
@@ -24,6 +24,8 @@ GitHub Pages serves the `main` branch root (legacy mode, `.nojekyll`). Publishin
 - `<img width height>` beats CSS `aspect-ratio`: when CSS sets only one dimension, also set `height: auto`. Use unique or prefixed class names; short ones like `.mac` and `.discover` collided across components.
 - A new app shows up in Discover, its app page, the Dock, Spotlight, the sidebar's What's new and the About timeline: check all of them. Lists that grow per app need a layout that scales, not "width / N".
 - An element with `overflow-x: auto` also clips y: pad it for rings and shadows at its edges.
+- From 900px up the page only scrolls to unlock: the desktop is fixed and `.content` (inside `.window`) is the scroller. Phones scroll the page. Use `contentBox()` / `isDesktop()` from `useUnlock.js`, never `window.scrollY` alone.
+- Clawd Island is a floating Dynamic Island pill on the site (`Island.jsx`), never a notch.
 - The sideways timeline (`Milestones.jsx`) freezes the page and turns the wheel into sideways scroll; test it with real wheel input, not `scrollTo`.
 - The big-card section keeps a fixed number of cards: extra apps become App Store rows, and swapping a big card needs the owner's OK.
 - `npm run data` keeps the old snapshot when `gh` or the network is down; `releases.mjs` needs `repo` or `appStoreId` in `content.js`.

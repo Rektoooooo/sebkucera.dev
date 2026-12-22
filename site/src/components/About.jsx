@@ -11,11 +11,10 @@ export default function About() {
     <>
       <section className="sec" id="about">
         <div className="sec-head">
-          <h3>About</h3>
+          <h2>About</h2>
           <span>The person behind the apps</span>
         </div>
-        <div className="about-grid">
-          <div className="card meet">
+        <div className="card meet">
             <div className="meet-head">
               <button type="button" className="meet-avatar" onClick={ui.openAbout} title="About This Developer">
                 <img src={ME.avatar} alt={`${ME.first} ${ME.last}`} width="76" height="76" />
@@ -25,9 +24,21 @@ export default function About() {
                 <h3>Hi, I’m Seb.</h3>
               </div>
             </div>
-            {ABOUT.map((p) => (
-              <p key={p.slice(0, 20)}>{p}</p>
-            ))}
+            <div className="meet-text">
+              {ABOUT.map((p) => (
+                <p key={p.slice(0, 20)}>{p}</p>
+              ))}
+            </div>
+            <ul className="does" aria-label="What I build">
+              {SERVICES.map((s) => (
+                <li key={s.title}>
+                  <span className={`service-icon ${s.tint}`}>
+                    <I name={s.icon} />
+                  </span>
+                  {s.title}
+                </li>
+              ))}
+            </ul>
             <ul className="facts">
               {FACTS.map((f) => (
                 <li key={f.text}>
@@ -49,20 +60,6 @@ export default function About() {
                 LinkedIn
               </a>
             </div>
-          </div>
-          <div className="services">
-            {SERVICES.map((s) => (
-              <div key={s.title} className="card service">
-                <span className={`service-icon ${s.tint}`}>
-                  <I name={s.icon} />
-                </span>
-                <div>
-                  <h4>{s.title}</h4>
-                  <p>{s.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
 
         <GitHubCard />

@@ -8,11 +8,12 @@ The root site is a React + Vite app that lives in **`site/`**. Plain CSS, no UI 
 
 ## The idea
 
-You land on a Mac lock screen ("Sebastian" is the clock). Scrolling types the password and
-unlocks it into an App Store window. Every app has its own App Store–style page at
-`#/app/<id>`; the real link (App Store, GitHub, website) only sits behind its blue button.
-Phones get the iPhone version: Face ID padlock, "Swipe up to open", App Store Today and a tab bar.
-The site is always light mode.
+You land on a Mac lock screen ("Sebastian" is the clock) over a drawn Prague morning. Scrolling types the
+password and unlocks it into a Mac desktop: an App Store window that scrolls on its own (drag it, close it
+to the Dock, zoom it), widgets, a Dock, and a menu bar where the menu bar apps really open. Clawd Island is
+the floating pill at the top; click it and it grows. Every app has its own page at `#/app/<id>`; the real
+link (App Store, GitHub, website) only sits behind its blue button. Phones get the iPhone version: "Swipe up
+to open", Today and a tab bar. The site is always light mode.
 
 ## Edit content
 
@@ -23,6 +24,10 @@ Everything you'd want to change lives in one file: **`site/src/content.js`**.
 - `DISCOVER` — which apps go where on the Discover page (featured, App Store, Mac, More, Websites).
 - `NOTIFICATIONS` — the three lock-screen notifications.
 - `DOCK` — the apps in the Mac Dock (`null` draws a divider).
+- `STORIES` — the big cards on Today: headline and the real captures they show (images in
+  `site/public/img/mac/`; each card's colours and image position are in `index.css` under "stories").
+- `MENU_APPS`, `JUICE_PANEL` — the menu bar apps that open from the site's menu bar, with a capture of each panel.
+- `TINTS` — the colour each app page opens in.
 - `ME`, `ABOUT`, `FACTS`, `STACK`, `LINKS` — your name, pitch, bio, quick facts, tools and links.
 - `SERVICES`, `HIRE` — "What I do" and the "Need an app or a website for your business?" card.
 - `SYSTEM_INFO`, `SPOTLIGHT_JOKES` — the easter eggs below.
@@ -106,6 +111,9 @@ is a separate page and is never touched.
 
 ## Easter eggs (yes, they're intentional)
 
+- The hidden game, Nothing but NAND (`NAND` in `content.js`): the Chip row in About This Developer, the lit window
+  in the castle on the wallpaper, or Spotlight → "nand". It frames the live nand.sebthe.dev. To test another
+  copy: `VITE_NAND_URL=http://localhost:4173/ npm run dev`
 - Click the logo in the menu bar → About This Developer (a draggable "About This Mac"), Sleep, Lock Screen
 - ⌘K (or /) → Spotlight: jump to any app or section; try "coffee", "password", "sudo hire"
 - The Battery and Wi-Fi menus in the menu bar

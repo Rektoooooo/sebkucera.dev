@@ -4,7 +4,7 @@ import github from '../data/github.json'
 import releases from '../data/releases.json'
 import { monthYear as month } from '../format'
 import { appHref } from '../hooks/useRoute'
-import { prefersStill } from '../hooks/useUnlock'
+import { contentBox, isDesktop, prefersStill } from '../hooks/useUnlock'
 import { GitHubMark } from './Icons'
 
 // A timeline built from real dates: joining GitHub, then each app's first release (or its launch date,
@@ -56,11 +56,12 @@ export default function Milestones() {
       el.scrollLeft = current
       frame = current === goal ? 0 : requestAnimationFrame(glide)
     }
-    // In view: the whole card is on screen and its middle is above 60% of the window, so the slide
+    // In view: the whole card is on screen and its middle is above about 60% of the window, so the slide
     // starts once the card has come up a little, not the moment it appears.
     const inView = () => {
       const r = card.current.getBoundingClientRect()
-      return r.top >= 40 && r.bottom <= innerHeight - 8 && (r.top + r.bottom) / 2 <= innerHeight * 0.6
+      const box = isDesktop() ? contentBox().getBoundingClientRect() : { top: 40, bottom: innerHeight - 8 }
+      return r.top >= box.top - 2 && r.bottom <= box.bottom + 2 && (r.top + r.bottom) / 2 <= box.top + (box.bottom - box.top) * 0.62
     }
     const onWheel = (e) => {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return // pinch-zoom and sideways swipes stay native

@@ -76,10 +76,10 @@ export default function GitHubCard() {
   useEffect(() => {
     if (!tip) return undefined
     const clear = (e) => !e.target?.closest?.('.gh-grid') && setTip(null)
-    window.addEventListener('scroll', clear, { passive: true })
+    window.addEventListener('scroll', clear, { passive: true, capture: true })
     document.addEventListener('pointerdown', clear)
     return () => {
-      window.removeEventListener('scroll', clear)
+      window.removeEventListener('scroll', clear, true)
       document.removeEventListener('pointerdown', clear)
     }
   }, [tip])
@@ -187,23 +187,6 @@ export default function GitHubCard() {
           More
         </span>
       </div>
-
-      {github.recent?.length > 0 && (
-        <div className="gh-repos">
-          {github.recent.map((r) => (
-            <a key={r.name} className="gh-repo" href={`${LINKS.github}/${r.name}`} {...external}>
-              <b>{r.name}</b>
-              <p>{r.description || 'No description yet.'}</p>
-              {r.language && (
-                <small>
-                  <i style={{ background: r.color ?? '#8b949e' }} />
-                  {r.language}
-                </small>
-              )}
-            </a>
-          ))}
-        </div>
-      )}
 
       {tip && (
         <div className="gh-tip" data-align={tip.align} style={{ left: tip.x, top: tip.y }} aria-hidden="true">

@@ -1,8 +1,26 @@
-import { ME } from '../content'
+import { APPS, JUICE_PANEL, ME, MENU_APPS } from '../content'
+import { appHref } from '../hooks/useRoute'
 import { scrollToLock } from '../hooks/useUnlock'
 import Dropdown, { MenuItem, MenuNote, MenuSep } from './Dropdown'
 import { Battery, HomeTile, I, Wifi } from './Icons'
 import { useUI } from './ui'
+
+// A menu bar app of mine, opened from the menu bar like the real one: its panel, then a way to get it.
+function MenuApp({ app: { id, src, w, h, tip }, trigger }) {
+  const app = APPS[id]
+  return (
+    <Dropdown label={app.name} align="under" tip={tip} className="mb-app" trigger={trigger ?? <img className="mb-app-icon" src={app.icon} alt="" width="19" height="19" />}>
+      <img className="mb-panel" src={src} width={w} height={h} alt={`${app.name}’s menu bar panel`} />
+      <a className="mb-get" href={appHref(id)}>
+        <span>
+          <b>{app.name}</b>
+          {app.row ?? app.subtitle}
+        </span>
+        <span className="pill">View</span>
+      </a>
+    </Dropdown>
+  )
+}
 
 // The Mac menu bar. On the lock screen only the status items show; the menus slide in on unlock.
 export default function MenuBar({ clock }) {
@@ -24,20 +42,20 @@ export default function MenuBar({ clock }) {
           </MenuItem>
         </Dropdown>
         <b>{ME.first}</b>
-        <a href="#apps">iPhone</a>
         <a href="#mac">Mac</a>
+        <a href="#apps">iPhone</a>
         <a href="#clients">Websites</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a className="mb-wide" href="#contact">
+          Contact
+        </a>
       </nav>
 
       <div className="mb-status">
-        <Dropdown label="Battery" align="right" trigger={<Battery />}>
-          <MenuNote title="Battery">Power Source: Espresso</MenuNote>
-          <MenuSep />
-          <MenuNote>Fully charged. Refilled every morning around 8.</MenuNote>
-          <MenuItem disabled>Low Power Mode: Never</MenuItem>
-        </Dropdown>
+        {MENU_APPS.map((app) => (
+          <MenuApp key={app.id} app={app} />
+        ))}
+        <MenuApp app={JUICE_PANEL} trigger={<Battery />} />
         <Dropdown label="Wi-Fi" align="right" trigger={<Wifi />}>
           <MenuNote title="Wi-Fi">Connected</MenuNote>
           <MenuSep />

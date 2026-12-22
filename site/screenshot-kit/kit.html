@@ -15,14 +15,13 @@
 body { background: #777; font-family: -apple-system, "SF Pro Display", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .frame { width: 1000px; height: 625px; position: relative; overflow: hidden; margin: 0 0 12px; }
 
-/* menu bar: only the right-hand status items (Clawd Island's island covers the camera cutout) */
+/* menu bar: only the right-hand status items (Clawd Island floats over the middle, covering the camera) */
 .bar { position: absolute; inset: 0 0 auto; height: 24px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 0 14px; font-size: 12.5px; font-weight: 600; backdrop-filter: blur(24px); z-index: 2; }
 .bar.light { background: rgba(255, 255, 255, .42); color: #1d1b2a; }
 .bar.dark { background: rgba(0, 0, 0, .3); color: #fff; }
 .bar .on { display: flex; padding: 3px 6px; border-radius: 5px; background: rgba(0, 0, 0, .13); }
 .bar.dark .on { background: rgba(255, 255, 255, .22); }
 .bar svg { display: block; }
-.island { position: absolute; top: 0; background: #000; z-index: 3; }
 .cap { z-index: 4; }
 .bar .on img { display: block; }
 
@@ -75,10 +74,6 @@ const copy = ({ app, name, h1, tone, x, y, width, align = 'left' }) =>
   `<div class="copy ${tone === 'dark' ? 'white' : 'ink'}" style="left:${x}px;top:${y}px;width:${width}px;text-align:${align}">
     <div class="app" style="justify-content:${align === 'center' ? 'center' : 'flex-start'}"><img src="${ICON(app)}">${name}</div><h1>${h1}</h1></div>`
 
-// Clawd Island grows out of the camera cutout: black from the top edge down into the panel, so the
-// island covers the notch the way the real one does. `p` is the panel's box in the frame.
-const island = (p) => `<div class="island" style="left:${p.x}px;width:${p.w}px;height:${p.y + 26}px"></div>`
-
 // Wallpapers.
 const WALL = {
   airflow: 'radial-gradient(55% 70% at 12% 88%, #ffb7d9 0, transparent 65%), radial-gradient(60% 60% at 88% 18%, #9fb6ff 0, transparent 60%), linear-gradient(160deg, #c9b8ff, #e9dcff 55%, #ffd9ec)',
@@ -96,11 +91,13 @@ const B = `${D}/bow/docs`
 const C = `${D}/clawdisland.sebthe.dev/raw`
 const J = `${D}/juice.sebthe.dev/src/assets`
 // Clawd Island captures: 1360×1160 at 2×, the panel at (32, 14) and 1296 wide, then its shadow on
-// transparency. Shown at 680 css so the panel is 648 wide, its top 6px below the top edge.
+// transparency. Shown at 680 css so the panel is 648 wide. It's a Dynamic
+// Island: it floats 8px below the top edge, over the camera and the menu bar.
 const clawd = (file, h1, panelHeight) => {
-  const w = 680, x = 160, y = -1
+  const w = 680, x = 160, y = 1
   const panel = { x: x + 16, y: y + 7, w: 648, h: panelHeight / 2 }
-  return { wall: WALL.clawd, tone: 'dark', island: panel,
+  return { wall: WALL.clawd, tone: 'dark', replacesBattery: true, // no room for it beside the island
+   
     copy: { app: 'clawdisland', name: 'Clawd Island', h1, x: 100, y: Math.max(360, panel.y + panel.h + 90), width: 800, align: 'center' },
     cap: { src: `${C}/${file}`, size: [1360, 1160], w, x, y } }
 }
@@ -131,7 +128,7 @@ const SHOTS = [
     copy: { app: 'bow', name: 'Bow', h1, x: 64, y: 60, width: 760 },
     cap: { src: `${B}/${file}`, size: [1552, 1012], w: 776, x: 196, y: 192 } })),
 
-  // Clawd Island: the island hangs from the camera cutout.
+  // Clawd Island: a floating island over the camera.
   { id: 'clawdisland-1', ...clawd('completion.png', 'Know when Claude is done.', 452) },
   { id: 'clawdisland-2', ...clawd('permission.png', 'Allow or deny, with the diff.', 536) },
   { id: 'clawdisland-3', ...clawd('question.png', 'Answer Claude from the island.', 380) },
@@ -175,7 +172,7 @@ for (const s of SHOTS) {
   f.className = 'frame'
   f.id = s.id
   f.style.background = s.wall
-  f.innerHTML = bar(s.tone, s.status, s.replacesBattery) + (s.island ? island(s.island) : '') + copy({ ...s.copy, tone: s.tone }) + cap(s.cap)
+  f.innerHTML = bar(s.tone, s.status, s.replacesBattery) + copy({ ...s.copy, tone: s.tone }) + cap(s.cap)
   document.body.append(f)
   // Centre an anchored popover under the highlighted menu bar item.
   const a = f.querySelector('[data-anchor]'), on = f.querySelector('.bar .on')

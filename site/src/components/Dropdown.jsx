@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // A Mac menu-bar menu: opens on click, closes on outside click, Escape or picking an item.
-export default function Dropdown({ label, trigger, align = 'left', className = '', children }) {
+export default function Dropdown({ label, trigger, align = 'left', tip, className = '', children }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -23,6 +23,7 @@ export default function Dropdown({ label, trigger, align = 'left', className = '
         className={`dd-btn${open ? ' on' : ''}`}
         type="button"
         aria-label={label}
+        title={label}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
@@ -30,7 +31,7 @@ export default function Dropdown({ label, trigger, align = 'left', className = '
         {trigger}
       </button>
       {open && (
-        <div className={`dd-menu ${align}`} role="menu" onClick={() => setOpen(false)}>
+        <div className={`dd-menu ${align}`} role="menu" style={tip && { '--tip': tip }} onClick={() => setOpen(false)}>
           {children}
         </div>
       )}

@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  iPhone shots. Two things come out of this page, both rendered at deviceScaleFactor 2:
+  - .poster (420×912): App Store-style gallery posters, one real screen and one short line each.
+  - .cut (280 wide, transparent): the bare phones for the fanned cards on Today.
+  Screens are the apps' own captures, never redrawn or enlarged. MyHabitOwl's come from its App Store posters
+  (sources/myhabitowl/, fetched from the listing), with the phone cropped out of the scene. See README.md.
+-->
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}::-webkit-scrollbar{display:none}
+body{font-family:-apple-system,"SF Pro Display",system-ui,sans-serif;-webkit-font-smoothing:antialiased;width:2200px}
+.poster{position:relative;width:420px;height:912px;overflow:hidden;display:inline-block;vertical-align:top}
+.poster h1{position:absolute;z-index:2;left:30px;right:30px;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.038em;text-wrap:balance}
+.poster .ph{position:absolute;filter:drop-shadow(0 34px 44px rgba(20,8,40,.38))}
+.ph{position:relative}.ph>div{position:relative;overflow:hidden;width:100%;height:100%}.ph img{position:absolute;max-width:none}
+.cut{display:inline-block;margin:10px}
+</style></head><body><script>
+const D='file:///Users/sebas/Developer'
+// [source, full size, crop, corner radius in source px]
+const framed=(p)=>[`${D}/${p}`,[1419,2796],[0,0,1419,2796],0]
+const owl=(n)=>[`sources/myhabitowl/store-${n}.png`,[1242,2688],[163,750,916,1898],152]
+const SRC={
+  'shadowlift-main':framed('ShadowLift/images/MainView.png'),'shadowlift-radar':framed('ShadowLift/images/Graph.png'),'shadowlift-ai':framed('ShadowLift/images/AISummary.png'),'shadowlift-calendar':framed('ShadowLift/images/Calendar.png'),
+  'shadowlift-bmi':framed('ShadowLift/images/BMI.png'),
+  'myhabitowl-home':owl('01'),'myhabitowl-focus':owl('03'),'myhabitowl-insights':owl('08'),'myhabitowl-chains':owl('06'),'myhabitowl-style':owl('07'),
+  'mealprepai-today':framed('mealprepai-website/public/screenshots/dashboard.png'),'mealprepai-plan':framed('mealprepai-website/public/screenshots/meal-plan.png'),'mealprepai-recipes':framed('mealprepai-website/public/screenshots/recipes.png'),'mealprepai-grocery':framed('mealprepai-website/public/screenshots/grocery.png'),'mealprepai-generate':framed('mealprepai-website/public/screenshots/generate.png'),
+}
+function phone(k,w,style=''){const [src,[W],[x,y,cw,ch],r]=SRC[k],s=w/cw
+  return `<div class="ph" style="width:${w}px;height:${Math.round(ch*s)}px;${style}"><div style="border-radius:${r*s}px"><img src="${src}" style="width:${W*s}px;left:${-x*s}px;top:${-y*s}px"></div></div>`}
+const RED='linear-gradient(165deg,#ff6a5e,#d9271f 60%,#8f0f16)',EMBER='linear-gradient(200deg,#3a1418,#1a0a0d 70%)',DUSK='linear-gradient(165deg,#5a63e8,#7b3bbd 60%,#b03a74)'
+const POSTERS=[
+ ['shadowlift-1','shadowlift-main','Build your own split.',RED,'#fff','up'],
+ ['shadowlift-2','shadowlift-ai','Your week, summed up.',DUSK,'#fff','tilt'],
+ ['shadowlift-3','shadowlift-radar','See what you train most.',EMBER,'#fff','down'],
+ ['shadowlift-4','shadowlift-calendar','Your training, day by day.','linear-gradient(165deg,#ffd9d4,#ff9c92)','#2b0a0c','tiltback'],
+ ['shadowlift-5','shadowlift-bmi','Know your numbers.','linear-gradient(165deg,#5fdc7c,#118a3a 70%)','#06240f','up'],
+ ['myhabitowl-1','myhabitowl-home','Better habits, day by day.','linear-gradient(170deg,#9fd4ff,#c9b6ff 55%,#9a78ee)','#1c1140','up'],
+ ['myhabitowl-2','myhabitowl-chains','Chain habits together.','linear-gradient(165deg,#ffd7ec,#f2a2d4 65%,#c67be0)','#350f38','tilt'],
+ ['myhabitowl-3','myhabitowl-focus','One thing at a time.','linear-gradient(170deg,#fff0d2,#ffd08a 70%,#ffb45e)','#3d2204','down'],
+ ['myhabitowl-4','myhabitowl-insights','See what’s working.','linear-gradient(165deg,#d3f3e2,#94dcc0 70%)','#0b2f24','tiltback'],
+ ['myhabitowl-5','myhabitowl-style','Make it yours.','linear-gradient(170deg,#7a4ae0,#3c1a8c 65%,#1d0b52)','#fff','up'],
+ ['mealprepai-1','mealprepai-today','Hit your macros.','linear-gradient(170deg,#ffe3c2,#ffb77a 70%,#ff9450)','#3b1a02','up'],
+ ['mealprepai-2','mealprepai-plan','Your week, planned.','linear-gradient(165deg,#fff1b8,#ffd64f 70%)','#372a00','tilt'],
+ ['mealprepai-3','mealprepai-recipes','Find something good.','linear-gradient(170deg,#ff8f6b,#d8432b 75%)','#fff','down'],
+ ['mealprepai-4','mealprepai-grocery','Groceries, sorted.','linear-gradient(165deg,#d9f4c2,#93d36c 70%)','#14300a','tiltback'],
+ ['mealprepai-5','mealprepai-generate','Planned around you.','linear-gradient(170deg,#e6e9f2,#b7c0d8)','#151a2c','up'],
+]
+// Where the phone and the line go, so a row of posters has some rhythm.
+const LAY={up:['top:46px',352,'left:34px;top:196px'],tilt:['top:46px',352,'left:52px;top:206px;transform:rotate(6deg)'],down:['bottom:46px',352,'left:34px;top:-34px'],tiltback:['top:46px',352,'left:16px;top:206px;transform:rotate(-6deg)']}
+for(const [id,k,line,bg,ink,lay] of POSTERS){const [tp,w,pos]=LAY[lay];document.body.insertAdjacentHTML('beforeend',`<div class="poster" id="${id}" style="background:${bg};color:${ink}"><h1 style="${tp}">${line}</h1>${phone(k,w,pos)}</div>`)}
+for(const k of ['shadowlift-main','shadowlift-radar','shadowlift-ai','myhabitowl-home','myhabitowl-focus','myhabitowl-insights'])document.body.insertAdjacentHTML('beforeend',`<div class="cut" id="cut-${k}">${phone(k,280)}</div>`)
+</script></body></html>

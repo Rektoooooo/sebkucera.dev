@@ -55,7 +55,16 @@ export const SYSTEM_INFO = {
   ],
   serial: 'HIRE-ME-2026',
 }
+// The hidden game: opens from the Chip row in About This Developer, the lit castle window on the wallpaper, or
+// Spotlight ("nand", "chip", "game").
+export const NAND = {
+  url: import.meta.env?.VITE_NAND_URL ?? 'https://nand.sebthe.dev/',
+  title: 'Nothing but NAND',
+  loading: 'Powering up 12,989 NAND gates…',
+  offline: 'The chip isn’t answering right now. Try again in a minute.',
+}
 export const SPOTLIGHT_JOKES = [
+  { words: ['nand', 'chip', 'game', 'play', 'gate', 'hra'], title: 'Nothing but NAND', text: 'You found it. A game running on 12,989 simulated gates. Press Return.', action: 'nand' },
   { words: ['coffee', 'espresso', 'kava', 'káva'], title: 'Espresso level: dangerously high', text: 'Every app here was built on it.' },
   { words: ['password', 'heslo', '1234'], title: 'Nice try', text: 'The password is scrolling.' },
   { words: ['hello', 'hi', 'hey', 'ahoj'], title: 'Ahoj! 👋', text: 'Press Return to say hi by email.', action: 'email' },
@@ -65,6 +74,8 @@ export const SPOTLIGHT_JOKES = [
 
 // Screenshot helper: /img/shots/<app>-<n>.webp with its pixel size (prevents layout shift).
 const PHONE = [560, 1217]
+// iPhone posters from site/screenshot-kit/phones.html.
+const POSTER = [840, 1824]
 // Mac apps' App Store-style shots from site/screenshot-kit (16:10).
 const MAC = [1600, 1000]
 const shots = (id, count, size = PHONE) =>
@@ -94,7 +105,7 @@ export const APPS = {
       { label: 'Price', value: 'Free', note: 'No ads' },
       { label: 'Questions', value: '1,136', note: 'Official bank' },
       { label: 'Platform', value: 'Web', note: 'iPhone & iPad' },
-      { label: 'Language', value: 'CS', note: '+ Ukrainian' },
+      { label: 'Language', value: '4', note: 'CS, EN, UK, VI' },
       { label: 'Built with', value: 'SwiftUI', note: '+ Next.js' },
     ],
     shotsKind: 'phone',
@@ -109,12 +120,12 @@ export const APPS = {
       'Spaced repetition that knows when you’re ready',
       'Mock exams in the official format',
       'Junction-priority trainer',
-      'Czech and Ukrainian',
+      'Czech, English, Ukrainian and Vietnamese',
     ],
     info: [
       ['For', 'Learner drivers and driving schools'],
       ['Platforms', 'Web, iPhone and iPad'],
-      ['Languages', 'Czech, Ukrainian'],
+      ['Languages', 'Czech, English, Ukrainian, Vietnamese'],
       ['Price', 'Free theory practice, no ads'],
       ['Data', 'Stored in the EU'],
       ['Built with', 'SwiftUI, Next.js, Supabase'],
@@ -141,7 +152,7 @@ export const APPS = {
       { label: 'Language', value: 'EN', note: 'English' },
     ],
     shotsKind: 'phone',
-    shots: shots('shadowlift', 5, [560, 1103]),
+    shots: shots('shadowlift', 5, POSTER),
     description: [
       'ShadowLift is a workout log for people who actually lift. Build your own split, log every set (warm-ups, drop sets, sets to failure) and let it spot your personal records. Progress photos, a muscle radar chart and weight and BMI charts show how far you’ve come.',
       'It works offline, syncs through iCloud and Apple Health, and the Pro + AI plan adds workout summaries generated on-device with Apple Intelligence.',
@@ -184,7 +195,7 @@ export const APPS = {
       { label: 'Language', value: 'EN', note: 'English' },
     ],
     shotsKind: 'phone',
-    shots: [...shots('myhabitowl', 3, [560, 1216]), ...shots('myhabitowl', 6, [560, 1103]).slice(3)],
+    shots: shots('myhabitowl', 5, POSTER),
     description: [
       'MyHabitOwl is a habit tracker with an owl who keeps you honest. Track yes/no habits, numbers or timed habits, keep your streaks alive, and chain habits together so one leads into the next.',
       'There’s a built-in focus timer, Apple Health integration for sleep, water and calories, Home Screen widgets, and an Apple Watch app with Premium.',
@@ -545,7 +556,7 @@ export const APPS = {
       { label: 'Built with', value: 'SwiftUI', note: 'SwiftData' },
     ],
     shotsKind: 'phone',
-    shots: shots('mealprepai', 5, [560, 1218]),
+    shots: shots('mealprepai', 5, POSTER),
     description: [
       'MealPrepAI plans your week of meals around your calorie and macro targets, then turns the plan into a grocery list sorted by aisle. Don’t like a meal? Swap it with one tap.',
       'It handles diets and allergies from the first launch, keeps a searchable recipe library and syncs nutrition to Apple Health. The plans come from Claude, called through Firebase Cloud Functions.',
@@ -854,5 +865,45 @@ export const NOTIFICATIONS = [
   { from: 'Bow', app: 'bow', note: 'open source', text: 'A browser in the spirit of Arc, for macOS.' },
 ]
 
-// The Dock (Mac): app ids, with null for a divider.
-export const DOCK = ['shadowlift', 'myhabitowl', 'drivepass', null, 'bow', 'cc-settings', 'airflow', 'juice', 'stayawake']
+// The Dock (Mac): app ids, with null for a divider. The menu bar apps live in the menu bar instead.
+export const DOCK = ['drivepass', 'shadowlift', 'myhabitowl', null, 'clawdisland', 'bow', 'cc-settings', 'homerow', 'mealprepai']
+
+// Menu bar apps that really open from the site's own menu bar: a capture of each one's panel, with its
+// pixel size. Juice isn't listed: like the real app, it takes the place of the battery icon.
+// tip: where the picture's own arrow is, from its left edge. It hangs right under the app's icon (no arrow: centred).
+export const MENU_APPS = [
+  { id: 'stayawake', src: '/img/mac/stayawake.webp', w: 602, h: 991, tip: '53.2%' },
+  { id: 'hog', src: '/img/mac/hog.webp', w: 720, h: 1300 },
+  { id: 'airflow', src: '/img/mac/airflow.webp', w: 912, h: 1779 },
+]
+export const JUICE_PANEL = { id: 'juice', src: '/img/mac/juice.webp', w: 682, h: 1550 }
+
+// Story cards on Today: the headline, and the real captures they show (class names in index.css, "stories").
+export const STORIES = {
+  drivepass: {
+    title: 'Pass the Czech driving test.', by: 'DrivePass, web and iPhone', wide: true, cta: 'See DrivePass',
+    art: [['story-back', '/img/shots/drivepass-2.webp', 560, 1217], ['story-front', '/img/shots/drivepass-1.webp', 560, 1217]],
+  },
+  clawdisland: {
+    title: 'Claude Code, right by your camera', by: 'Clawd Island', wide: true,
+    art: [['', '/img/mac/island-panel.webp', 1296, 452]],
+  },
+  bow: { title: 'A browser in the spirit of Arc', by: 'Bow', art: [['', '/img/mac/bow.webp', 1552, 1012]] },
+  'cc-settings': { title: 'No more hand-editing JSON', by: 'CC Settings', art: [['', '/img/mac/cc-settings.webp', 1600, 1023]] },
+  // iPhone apps: three real phones fanned out, the last one in front.
+  shadowlift: {
+    title: 'For people who actually lift', by: 'Build your split, log every set, and let it spot your records.', wide: true, fan: true, icon: true, cta: 'See ShadowLift',
+    art: [['fan-l', '/img/ios/shadowlift-ai.webp', 560, 1104], ['fan-r', '/img/ios/shadowlift-radar.webp', 560, 1104], ['fan-c', '/img/ios/shadowlift-main.webp', 560, 1104]],
+  },
+  myhabitowl: {
+    title: 'An owl who keeps you honest', by: 'Streaks, habit chains and a focus timer, with an owl watching.', wide: true, fan: true, icon: true, cta: 'See MyHabitOwl',
+    art: [['fan-l', '/img/ios/myhabitowl-focus.webp', 560, 1160], ['fan-r', '/img/ios/myhabitowl-insights.webp', 560, 1160], ['fan-c', '/img/ios/myhabitowl-home.webp', 560, 1160]],
+  },
+}
+
+// The colour each app page opens in.
+export const TINTS = {
+  drivepass: '#a9dcff', clawdisland: '#ffc3a6', bow: '#d9ccff', 'cc-settings': '#ffd3ad', shadowlift: '#ffc4bf', myhabitowl: '#d6c4ff',
+  airflow: '#dcd6ff', juice: '#c3efd0', hog: '#ffc6cf', stayawake: '#d3eecf', homerow: '#ffe0b0', mealprepai: '#d9f0c4', mycartally: '#cfe0ff',
+  applytailor: '#ffdcb8', redstone: '#ffc9bd',
+}

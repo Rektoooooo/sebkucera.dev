@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { ME, SYSTEM_INFO } from '../content'
+import { useUI } from './ui'
 
 // Easter egg: "About This Mac", but for the developer. Drag it by its title bar.
 export default function AboutWindow({ onClose }) {
   const [pos, setPos] = useState({ x: 0, y: 0 })
+  const ui = useUI()
   const [serial, setSerial] = useState(false)
   const drag = useRef(null)
   const closeBtn = useRef(null)
@@ -55,7 +57,22 @@ export default function AboutWindow({ onClose }) {
           {SYSTEM_INFO.specs.map(([k, v]) => (
             <div key={k}>
               <dt>{k}</dt>
-              <dd>{v}</dd>
+              <dd>
+                {k === 'Chip' ? (
+                  <button
+                    type="button"
+                    className="serial"
+                    onClick={() => {
+                      onClose()
+                      ui.openNand()
+                    }}
+                  >
+                    {v}
+                  </button>
+                ) : (
+                  v
+                )}
+              </dd>
             </div>
           ))}
           <div>

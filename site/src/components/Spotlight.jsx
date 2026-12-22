@@ -3,7 +3,7 @@ import { APPS, LINKS, SPOTLIGHT_JOKES } from '../content'
 import { appHref } from '../hooks/useRoute'
 import { scrollToLock } from '../hooks/useUnlock'
 import { I } from './Icons'
-import { SECTIONS } from './Sidebar'
+import { SECTIONS } from '../sections'
 import { useUI } from './ui'
 
 // Spotlight (⌘K): jump to any app or section, run a few actions, find a few jokes.
@@ -19,7 +19,7 @@ export default function Spotlight({ onClose }) {
     const go = (hash) => () => {
       window.location.hash = hash
     }
-    const run = { email: () => window.location.assign(`mailto:${LINKS.email}`), party: ui.party }
+    const run = { email: () => window.location.assign(`mailto:${LINKS.email}`), party: ui.party, nand: ui.openNand }
     return {
       apps: Object.entries(APPS).map(([id, a]) => ({ key: id, title: a.name, text: a.subtitle, icon: a.icon, kind: a.kind === 'client' ? 'Client' : 'App', go: go(appHref(id)) })),
       sections: SECTIONS.map((s) => ({ key: `s-${s.id}`, title: s.label, text: 'Section', glyph: s.icon, kind: 'Section', go: go(`#${s.id}`) })),
@@ -38,7 +38,8 @@ export default function Spotlight({ onClose }) {
     const term = q.trim().toLowerCase()
     if (!term) return [['Suggestions', all.apps.slice(0, 6)], ['Actions', all.actions]]
     const hit = (r) => `${r.title} ${r.text}`.toLowerCase().includes(term)
-    const jokes = all.jokes.filter((j) => j.words.some((w) => w.startsWith(term) || term.startsWith(w)))
+    // from three letters on, so nobody trips over a secret while typing an app's name
+    const jokes = all.jokes.filter((j) => term.length > 2 && j.words.some((w) => w.startsWith(term) || term.startsWith(w)))
     return [
       ['', jokes],
       ['Apps', all.apps.filter(hit)],

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { APPS, DOCK, LINKS } from '../content'
 import { appHref } from '../hooks/useRoute'
+import { useUI } from './ui'
 import { GitHubMark, HomeTile, MailTile } from './Icons'
 
 // Magnification: icons near the cursor grow from BASE up to MAX px, easing off over RANGE px.
@@ -32,6 +33,11 @@ function Item({ href, label, running, external, onClick, children }) {
 // The Mac Dock. Clicking an app bounces it and opens its App Store page.
 export default function Dock({ openApp }) {
   const ref = useRef(null)
+  const ui = useUI()
+  const launch = (e) => {
+    bounce(e)
+    ui.openWindow()
+  }
 
   useEffect(() => {
     const dock = ref.current
@@ -78,7 +84,7 @@ export default function Dock({ openApp }) {
 
   return (
     <nav className="dock" ref={ref} aria-label="Dock">
-      <Item href="#top" label="Discover" running onClick={bounce}>
+      <Item href="#top" label="App Store" running onClick={launch}>
         <span className="dock-tile">
           <HomeTile />
         </span>
@@ -86,7 +92,7 @@ export default function Dock({ openApp }) {
       <span className="dock-sep" />
       {DOCK.map((id, i) =>
         id ? (
-          <Item key={id} href={appHref(id)} label={APPS[id].name} running={openApp === id} onClick={bounce}>
+          <Item key={id} href={appHref(id)} label={APPS[id].name} running={openApp === id} onClick={launch}>
             <img src={APPS[id].icon} alt="" width="80" height="80" />
           </Item>
         ) : (

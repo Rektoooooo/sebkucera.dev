@@ -2,29 +2,8 @@ import { APPS, DISCOVER, ME } from '../content'
 import { appHref } from '../hooks/useRoute'
 import { scrollToLock } from '../hooks/useUnlock'
 import About from './About'
+import { Story } from './Stories'
 import { useUI } from './ui'
-
-function ArtCard({ id, center }) {
-  const app = APPS[id]
-  return (
-    <a className={`card art${center ? ' center' : ''}`} href={appHref(id)}>
-      <span className={`bg ${app.card.bg}`} />
-      <img className="big" src={app.icon} alt="" width="256" height="256" />
-      <div className="copy">
-        <div className="eyebrow">{app.card.eyebrow}</div>
-        <h3>{app.card.title}</h3>
-      </div>
-      <div className="bar">
-        <img src={app.icon} alt="" width="44" height="44" />
-        <div className="t">
-          <b>{app.name}</b>
-          <span>{app.card.tagline}</span>
-        </div>
-        <span className="get">{app.card.cta}</span>
-      </div>
-    </a>
-  )
-}
 
 // A client website, shown in a little Safari window.
 function SiteCard({ id }) {
@@ -48,7 +27,7 @@ function SiteCard({ id }) {
           <b>{app.name}</b>
           <span>{app.subtitle}</span>
         </div>
-        <span className="pill">VIEW</span>
+        <span className="pill">View</span>
       </div>
     </a>
   )
@@ -63,50 +42,45 @@ export function AppRow({ id, onClick }) {
         <b>{app.name}</b>
         <span>{app.row ?? app.subtitle}</span>
       </div>
-      <span className="pill">VIEW</span>
+      <span className="pill">View</span>
     </a>
   )
 }
 
-export default function Discover({ date, time }) {
+function Section({ id, title, note, children }) {
+  return (
+    <section className="sec" id={id}>
+      <div className="sec-head">
+        <h2>{title}</h2>
+        <span>{note}</span>
+      </div>
+      {children}
+    </section>
+  )
+}
+
+// Today: the App Store window's front page.
+export default function Discover({ time }) {
   const ui = useUI()
   return (
-    <div className="discover">
-      <header className="head">
+    <div className="discover" id="top">
+      {/* on a Mac the photo widget introduces Sebastian; phones have no desktop, so they get this */}
+      <header className="hello">
         <div>
-          <div className="eyebrow">{date}</div>
-          <h2>
-            {ME.first} {ME.last}
-          </h2>
+          <h2>Hi, I’m {ME.first}.</h2>
+          <p>{ME.pitch}</p>
         </div>
-        <button type="button" className="head-avatar" onClick={ui.openAbout} title="About This Developer">
-          <img src={ME.avatar} alt="" width="52" height="52" />
+        <button type="button" onClick={ui.openAbout} title="About This Developer">
+          <img src={ME.avatar} alt="" width="60" height="60" />
         </button>
       </header>
-      <p className="lede">
-        {ME.role[0].toUpperCase() + ME.role.slice(1)}. <b>{ME.pitch}</b>
-      </p>
 
-      <section className="featured" id="apps" aria-label="Featured">
-        <ArtCard id={DISCOVER.featured} />
-        <div className="card list">
-          <div className="eyebrow">On the App Store</div>
-          <h3>Apps you can download today</h3>
-          {DISCOVER.appStore.map((id) => (
-            <AppRow key={id} id={id} />
-          ))}
-          <p className="list-foot">Free to download, for iPhone and iPad.</p>
-        </div>
-      </section>
+      <Story id={DISCOVER.featured} />
 
-      <section className="sec" id="mac">
-        <div className="sec-head">
-          <h3>For the Mac</h3>
-          <span>Five free, two with a free trial</span>
-        </div>
-        <div className="mac">
+      <Section id="mac" title="For the Mac" note="Five free, two with a free trial">
+        <div className="stories">
           {DISCOVER.mac.map((id) => (
-            <ArtCard key={id} id={id} center />
+            <Story key={id} id={id} />
           ))}
         </div>
         <div className="more mac-rows">
@@ -114,31 +88,31 @@ export default function Discover({ date, time }) {
             <AppRow key={id} id={id} />
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="sec" id="more">
-        <div className="sec-head">
-          <h3>More by {ME.first}</h3>
-          <span>Side projects and experiments</span>
+      <Section id="apps" title="On your iPhone" note="Free on the App Store">
+        <div className="stories">
+          {DISCOVER.appStore.map((id) => (
+            <Story key={id} id={id} />
+          ))}
         </div>
+      </Section>
+
+      <Section id="more" title="More by Sebastian" note="Side projects and experiments">
         <div className="more">
           {DISCOVER.more.map((id) => (
             <AppRow key={id} id={id} />
           ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="sec" id="clients">
-        <div className="sec-head">
-          <h3>Websites</h3>
-          <span>Home Row, plus sites I’ve built for clients</span>
-        </div>
+      <Section id="clients" title="Websites" note="Home Row, plus sites I’ve built for clients">
         <div className="sites">
           {DISCOVER.websites.map((id) => (
             <SiteCard key={id} id={id} />
           ))}
         </div>
-      </section>
+      </Section>
 
       <About />
 
