@@ -102,7 +102,7 @@ export default function Discover({ date, time }) {
       <section className="sec" id="mac">
         <div className="sec-head">
           <h3>For the Mac</h3>
-          <span>Four free, two with a free trial</span>
+          <span>Five free, two with a free trial</span>
         </div>
         <div className="mac">
           {DISCOVER.mac.map((id) => (

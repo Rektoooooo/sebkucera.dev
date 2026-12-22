@@ -88,6 +88,7 @@ const WALL = {
   juice: 'radial-gradient(45% 60% at 78% 55%, rgba(52, 209, 98, .55) 0, transparent 70%), radial-gradient(60% 70% at 5% 100%, #1d5a35 0, transparent 65%), linear-gradient(160deg, #18321f, #0a140d)',
   cc: 'radial-gradient(60% 60% at 90% 0%, #ffd2a8 0, transparent 60%), radial-gradient(60% 70% at 0% 100%, #b8432a 0, transparent 65%), linear-gradient(155deg, #ff9d6e, #ec6b43 55%, #c9452a)',
   stay: 'radial-gradient(45% 60% at 78% 50%, rgba(46, 230, 90, .32) 0, transparent 70%), radial-gradient(60% 60% at 10% 100%, #2b3466 0, transparent 65%), linear-gradient(160deg, #23252d, #0d0e12)',
+  hog: 'radial-gradient(60% 70% at 0% 100%, #8a2a6a 0, transparent 65%), radial-gradient(55% 55% at 95% 0%, #ffb08a 0, transparent 60%), linear-gradient(155deg, #ff8a6b, #f0567e 55%, #c23a78)',
 }
 
 const A = `${D}/Airflow/screenshots`
@@ -153,6 +154,20 @@ const SHOTS = [
   { id: 'stayawake-1', wall: WALL.stay, tone: 'dark', status: `${D}/StayAwake/Assets/awake@2x.png`,
     copy: { app: 'stayawake', name: 'StayAwake', h1: 'Close the lid. Claude keeps working.', x: 64, y: 190, width: 440 },
     cap: { src: `${D}/StayAwake/docs/panel.png`, size: [744, 1112], w: 372, y: 22, kind: 'pop', anchor: true } },
+
+  // Hog: not cloned on this Mac, so its captures come from GitHub into sources/hog/ (git-ignored):
+  // docs/panel.png, docs/window.png and docs/leftovers.png on main. Each sits on an opaque black border,
+  // cropped away here. The panel is 2× (720 wide inside, 360 css at most); the windows are 1× (1354 wide
+  // inside, 676 css at most). There's no capture of its menu bar gauges, so no item is highlighted.
+  { id: 'hog-1', wall: WALL.hog, tone: 'dark',
+    copy: { app: 'hog', name: 'Hog', h1: 'What’s hogging your Mac?', x: 64, y: 205, width: 440 },
+    cap: { src: 'sources/hog/panel.png', size: [740, 1322], crop: [10, 12, 720, 1300], w: 360, x: 600, y: 32, kind: 'win', radius: 17 } },
+  ...[
+    ['window.png', 'A nicer Activity Monitor.'],
+    ['leftovers.png', 'Quit what was left behind.'],
+  ].map(([file, h1], i) => ({ id: `hog-${i + 2}`, wall: WALL.hog, tone: 'dark',
+    copy: { app: 'hog', name: 'Hog', h1, x: 64, y: 60, width: 760 },
+    cap: { src: `sources/hog/${file}`, size: [1400, 903], crop: [24, 23, 1354, 857], w: 676, x: 260, y: 212, kind: 'win', radius: 12 } })),
 ]
 
 for (const s of SHOTS) {

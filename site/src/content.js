@@ -395,6 +395,56 @@ export const APPS = {
     links: [['Website', 'https://juice.sebthe.dev']],
   },
 
+  hog: {
+    name: 'Hog',
+    subtitle: 'What’s hogging your Mac?',
+    icon: '/img/apps/hog.webp',
+    repo: 'Hog',
+    action: { label: 'Download for Mac', href: `${gh('Hog')}/releases/latest/download/Hog.dmg` },
+    secondary: { label: 'Website', href: 'https://hog.sebthe.dev' },
+    card: {
+      eyebrow: 'Menu bar',
+      title: 'What’s hogging your Mac?',
+      tagline: 'A nicer Activity Monitor, in Liquid Glass',
+      cta: 'GET',
+      bg: 'bg-hog',
+    },
+    row: 'A nicer Activity Monitor',
+    strip: [
+      { label: 'Price', value: 'Free', note: 'Open source' },
+      { label: 'Requires', value: 'macOS 26', note: 'Apple silicon' },
+      { label: 'Lives in', value: 'Menu bar', note: 'Plus a window' },
+      { label: 'Window', value: '11', note: 'Pages' },
+      { label: 'Analytics', value: 'None', note: 'Update check only' },
+    ],
+    shotsKind: 'mac',
+    shots: shots('hog', 3, MAC),
+    description: [
+      'Hog is a nicer Activity Monitor that lives in the menu bar. Click its two small gauges for a one-line verdict on what’s using your Mac the most, glowing rings for CPU, memory, GPU and heat, a live graph, and the six heaviest apps, which you can quit right from the list.',
+      'Its window goes deeper: apps with their helpers counted in, processor, memory, energy and heat, network, disk, ports, startup items and the last 24 hours. Leftovers finds the dev servers, simulators and test browsers that kept running after you closed their terminal, and quits them together. Alerts, off until you turn them on, tell you when an app hogs a core or its memory keeps growing.',
+    ],
+    features: [
+      'A one-line verdict on what’s using your Mac',
+      'Rings for CPU, memory, GPU and heat',
+      'Quit the heaviest apps from the menu bar',
+      'Leftovers: dev servers and simulators left running',
+      'Ports, startup items and 24 hours of history',
+      'Alerts when an app hogs a core or keeps growing',
+    ],
+    info: [
+      ['Category', 'Utilities'],
+      ['Compatibility', 'macOS 26 or later, Apple silicon'],
+      ['Price', 'Free'],
+      ['Updates', 'Inside the app, with Sparkle'],
+      ['Privacy', 'No analytics; checks GitHub for updates once a day'],
+      ['Built with', 'Swift'],
+    ],
+    links: [
+      ['Website', 'https://hog.sebthe.dev'],
+      ['Source code', gh('Hog')],
+    ],
+  },
+
   'cc-settings': {
     name: 'CC Settings',
     subtitle: 'Claude Code settings, native on your Mac',
@@ -791,7 +841,7 @@ export const DISCOVER = {
   appStore: ['shadowlift', 'myhabitowl'],
   // The Mac section: three highlights as big cards, the other Mac apps as rows under them.
   mac: ['clawdisland', 'bow', 'cc-settings'],
-  macRows: ['airflow', 'juice', 'stayawake'],
+  macRows: ['airflow', 'juice', 'hog', 'stayawake'],
   more: ['mealprepai', 'mycartally', 'applytailor', 'redstone'],
   // Websites: Home Row (Sebastian's own) plus sites built for clients.
   websites: ['homerow', 'trefa', 'b24', 'localcoder'],

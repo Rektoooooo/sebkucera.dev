@@ -26,3 +26,11 @@ Rules the kit keeps:
 
 `bbox.swift` prints where the content sits in a capture (for crops):
 `swift bbox.swift <image> dark|light <threshold 0-255>`.
+
+An app that isn't cloned on this Mac (Hog) has its captures downloaded from its GitHub repo into
+`sources/<app>/` (git-ignored), e.g.
+`gh api repos/Rektoooooo/Hog/contents/docs/panel.png -H "Accept: application/vnd.github.raw" > sources/hog/panel.png`.
+
+`flatten-icon.swift` turns a 1024px macOS icon into the full-bleed square the site uses:
+`swift flatten-icon.swift icon-1024.png out/<id>-icon.png`, then
+`cwebp -q 90 -resize 256 256 out/<id>-icon.png -o ../public/img/apps/<id>.webp`.

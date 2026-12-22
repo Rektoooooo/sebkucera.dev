@@ -290,7 +290,14 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .bar { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(0, 0, 0, .24); -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
 .bar img { width: 44px; height: 44px; border-radius: 22.5%; }
 .bar .t { flex: 1; min-width: 0; }
-.bar .t b { display: block; font-size: 15px; font-weight: 600; }
+.bar .t b { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Narrow art cards (three across in a ~1000px window) drop the bar's small icon, which repeats the big one,
+   so the name has room beside the GET pill. */
+.art { container-type: inline-size; }
+@container (max-width: 260px) {
+  .bar { gap: 10px; padding: 12px 14px; }
+  .bar img { display: none; }
+}
 .bar .t span { display: block; font-size: 13px; color: rgba(255, 255, 255, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .get { flex: none; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; padding: 6px 16px; border-radius: 999px; background: rgba(255, 255, 255, .26); }
 .bg-drivepass { background: radial-gradient(80% 90% at 85% 40%, #9a8bff, transparent 70%), linear-gradient(135deg, #43c6a8, #5a8cff 52%, #8e6bff); }
@@ -298,6 +305,7 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .bg-cc { background: radial-gradient(70% 60% at 50% 45%, #ff9d6e, transparent 75%), linear-gradient(160deg, #f0794a, #c9452a); }
 .bg-homerow { background: radial-gradient(55% 45% at 50% 58%, rgba(245, 165, 36, .42), transparent 72%), linear-gradient(160deg, #2b3147, #0c0f18); }
 .bg-clawd { background: radial-gradient(60% 50% at 50% 58%, rgba(232, 125, 92, .42), transparent 72%), linear-gradient(160deg, #3a2c28, #120e0d); }
+.bg-hog { background: radial-gradient(60% 50% at 50% 58%, rgba(255, 150, 170, .5), transparent 72%), linear-gradient(160deg, #ff8a6b, #e8457f 60%, #a82e6c); }
 .bg-juice { background: radial-gradient(60% 50% at 50% 58%, rgba(52, 209, 98, .45), transparent 72%), linear-gradient(160deg, #1d3326, #0a120d); }
 .bg-airflow { background: radial-gradient(60% 50% at 50% 58%, rgba(190, 150, 255, .5), transparent 72%), linear-gradient(160deg, #6d5bd0, #2a2266); }
 .bg-stay { background: radial-gradient(60% 50% at 50% 50%, rgba(46, 230, 90, .38), transparent 70%), linear-gradient(160deg, #2a2b30, #111215); }
@@ -489,8 +497,8 @@ a.side-card:hover { transform: translateY(-2px); background: rgba(255, 255, 255,
 .more .row { padding: 14px 0; border-top: .5px solid var(--sep); }
 .more .row::before { display: none; }
 .more .row:nth-child(-n+2) { border-top: 0; }
-.mac-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
-.mac-rows .row:nth-child(3) { border-top: 0; }
+/* The Mac apps that aren't big cards: the same two-column list as More, so any count stays even. */
+.mac-rows { margin-top: 18px; }
 
 .btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 15px; font-weight: 600; transition: background .2s, transform .2s var(--ease); }
 .btn-primary:hover { background: #0077ed; }
@@ -742,7 +750,7 @@ html.dock-away .dock:focus-within { transform: translate(-50%, 0); }
   .sites { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -18px; padding: 4px 18px 22px; scrollbar-width: none; }
   .sites::-webkit-scrollbar { display: none; }
   .sites > * { flex: 0 0 86%; scroll-snap-align: center; }
-  .more .row:nth-child(2), .mac-rows .row:nth-child(3) { border-top: .5px solid var(--sep); }
+  .more .row:nth-child(2) { border-top: .5px solid var(--sep); }
   .mac-rows { margin-top: 4px; }
   .meet, .gh, .service { padding: 22px 20px; }
   .gh { margin-top: 20px; padding: 22px 18px 18px; border-radius: 22px; }
