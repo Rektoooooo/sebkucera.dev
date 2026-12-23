@@ -28,6 +28,7 @@ export default function Spotlight({ onClose }) {
         { key: 'a-mail', title: 'Email Sebastian', text: LINKS.email, glyph: 'mail', go: run.email },
         { key: 'a-copy', title: 'Copy email address', text: LINKS.email, glyph: 'copy', go: ui.copyEmail },
         { key: 'a-gh', title: 'Open GitHub', text: 'github.com/Rektoooooo', glyph: 'code', go: () => window.open(LINKS.github, '_blank', 'noopener') },
+        { key: 'a-x', title: 'Open X', text: 'x.com/Rektoooooo', glyph: 'person', go: () => window.open(LINKS.x, '_blank', 'noopener') },
         { key: 'a-lock', title: 'Lock Screen', text: 'Back to the start', glyph: 'chevDown', go: scrollToLock },
       ].map((a) => ({ ...a, kind: 'Action' })),
       jokes: SPOTLIGHT_JOKES.map((j, i) => ({ key: `j-${i}`, words: j.words, title: j.title, text: j.text, glyph: 'sparkle', kind: '', go: run[j.action] })),

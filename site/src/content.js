@@ -5,6 +5,7 @@ export const LINKS = {
   email: 'sebastian.kucera@icloud.com',
   github: 'https://github.com/Rektoooooo',
   linkedin: 'https://www.linkedin.com/in/sebastian-kucera-31719b1b0/',
+  x: 'https://x.com/Rektoooooo',
 }
 
 export const ME = {

@@ -59,6 +59,9 @@ export default function About() {
               <a className="pill" href={LINKS.linkedin} {...external}>
                 LinkedIn
               </a>
+              <a className="pill" href={LINKS.x} {...external}>
+                X
+              </a>
             </div>
         </div>
 
