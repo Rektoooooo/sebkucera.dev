@@ -18,7 +18,7 @@ export const ME = {
 
 // The About section ("Meet the developer").
 export const ABOUT = [
-  'I started writing Swift in my bedroom about five years ago and never really stopped. Today I build native iPhone and Mac apps with SwiftUI, two of them on the App Store, plus tools for developers like Bow and CC Settings.',
+  'I started writing Swift in my bedroom about five years ago and never really stopped. Today I build native iPhone and Mac apps with SwiftUI, four of them on the App Store, plus tools for developers like Bow and CC Settings.',
   'I study software engineering at Unicorn University in Prague, and I care about the last ten percent: haptics, empty states, spacing. The stuff everyone feels but nobody sees.',
 ]
 export const FACTS = [
@@ -180,6 +180,46 @@ export const APPS = {
     ],
   },
 
+  nyoodle: {
+    name: 'Nyoodle',
+    subtitle: 'Cute cat puzzle',
+    icon: '/img/apps/nyoodle.webp',
+    appStore: true,
+    appStoreId: 6851417601,
+    action: { label: 'View in App Store', href: 'https://apps.apple.com/app/id6851417601' },
+    row: 'A puzzle about very long cats',
+    launched: { date: '2026-12-26', note: 'Free on the App Store' },
+    strip: [
+      { label: 'Price', value: 'Free', note: 'Ads, in-app purchases' },
+      { label: 'Age', value: '13+', note: 'Years old' },
+      { label: 'Category', value: 'Puzzle', note: 'Games' },
+      { label: 'Requires', value: 'iOS 26', note: 'iPhone & iPad' },
+      { label: 'Language', value: 'EN', note: 'English' },
+    ],
+    shotsKind: 'phone',
+    shots: shots('nyoodle', 5, POSTER),
+    description: [
+      'These cats are very long, and they all want to go home. Pull each one to the cushion of its colour and fill every tile. Cats may never cross, so sooner or later one of them has to take the long way round.',
+      'There’s a new board every day, 2,000 levels with more after that, and a 90-second Rush for when you’re in a hurry. No account, and no lives that run out.',
+    ],
+    features: [
+      'A new daily board, the same for everybody',
+      '2,000 levels, and more after that',
+      'Rush: as many small boards as you can in 90 seconds',
+      'A weekly challenge of five boards, one try each',
+      'Cats to collect, with silly hats and a room of their own',
+      'Optional rankings, no account needed',
+    ],
+    info: [
+      ['Category', 'Games, Puzzle'],
+      ['Compatibility', 'iPhone and iPad with iOS 26 or later'],
+      ['Languages', 'English'],
+      ['Age rating', '13+'],
+      ['Price', 'Free, with ads and in-app purchases'],
+      ['Built with', 'SwiftUI'],
+    ],
+    links: [['Website', 'https://nyoodle.sebthe.dev']],
+  },
   myhabitowl: {
     name: 'MyHabitOwl',
     subtitle: 'Build better habits',
@@ -850,7 +890,9 @@ Object.assign(APPS, {
 // What goes where on the Discover page (ids from APPS).
 export const DISCOVER = {
   featured: 'drivepass',
-  appStore: ['shadowlift', 'myhabitowl'],
+  // The iPhone section: two big cards, then rows.
+  appStore: ['shadowlift', 'nyoodle'],
+  appStoreRows: ['myhabitowl'],
   // The Mac section: three highlights as big cards, the other Mac apps as rows under them.
   mac: ['clawdisland', 'bow', 'cc-settings'],
   macRows: ['airflow', 'juice', 'hog', 'stayawake'],
@@ -867,7 +909,7 @@ export const NOTIFICATIONS = [
 ]
 
 // The Dock (Mac): app ids, with null for a divider. The menu bar apps live in the menu bar instead.
-export const DOCK = ['drivepass', 'shadowlift', 'myhabitowl', null, 'clawdisland', 'bow', 'cc-settings', 'homerow', 'mealprepai']
+export const DOCK = ['drivepass', 'shadowlift', 'nyoodle', 'myhabitowl', null, 'clawdisland', 'bow', 'cc-settings', 'homerow', 'mealprepai']
 
 // Menu bar apps that really open from the site's own menu bar: a capture of each one's panel, with its
 // pixel size. Juice isn't listed: like the real app, it takes the place of the battery icon.
@@ -896,15 +938,15 @@ export const STORIES = {
     title: 'For people who actually lift', by: 'Build your split, log every set, and let it spot your records.', wide: true, fan: true, icon: true, cta: 'See ShadowLift',
     art: [['fan-l', '/img/ios/shadowlift-ai.webp', 560, 1104], ['fan-r', '/img/ios/shadowlift-radar.webp', 560, 1104], ['fan-c', '/img/ios/shadowlift-main.webp', 560, 1104]],
   },
-  myhabitowl: {
-    title: 'An owl who keeps you honest', by: 'Streaks, habit chains and a focus timer, with an owl watching.', wide: true, fan: true, icon: true, cta: 'See MyHabitOwl',
-    art: [['fan-l', '/img/ios/myhabitowl-focus.webp', 560, 1160], ['fan-r', '/img/ios/myhabitowl-insights.webp', 560, 1160], ['fan-c', '/img/ios/myhabitowl-home.webp', 560, 1160]],
+  nyoodle: {
+    title: 'Very long cats. Small puzzles.', by: 'Pull each cat to its cushion, fill every tile, and never let them cross.', wide: true, fan: true, icon: true, cta: 'See Nyoodle',
+    art: [['fan-l', '/img/ios/nyoodle-home.webp', 560, 1174], ['fan-r', '/img/ios/nyoodle-cats.webp', 560, 1174], ['fan-c', '/img/ios/nyoodle-stretch.webp', 560, 1174]],
   },
 }
 
 // The colour each app page opens in.
 export const TINTS = {
-  drivepass: '#a9dcff', clawdisland: '#ffc3a6', bow: '#d9ccff', 'cc-settings': '#ffd3ad', shadowlift: '#ffc4bf', myhabitowl: '#d6c4ff',
+  drivepass: '#a9dcff', clawdisland: '#ffc3a6', bow: '#d9ccff', 'cc-settings': '#ffd3ad', shadowlift: '#ffc4bf', nyoodle: '#ffd9a0', myhabitowl: '#d6c4ff',
   airflow: '#dcd6ff', juice: '#c3efd0', hog: '#ffc6cf', stayawake: '#d3eecf', homerow: '#ffe0b0', mealprepai: '#d9f0c4', mycartally: '#cfe0ff',
   applytailor: '#ffdcb8', redstone: '#ffc9bd',
 }

@@ -337,22 +337,22 @@ html:not(.chrome) .mb-menu, html:not(.chrome) .mb-app, html:not(.chrome) .dock, 
 .story[data-app="shadowlift"] h3 { color: #fff; }
 .story[data-app="shadowlift"] .story-copy { color: rgba(255, 255, 255, .9); }
 .story[data-app="shadowlift"] .story-cta { color: #b71a17; }
-.story[data-app="myhabitowl"] { background: linear-gradient(160deg, #cfe6ff, #d3c4ff 50%, #ab8cf2); }
-.story[data-app="myhabitowl"] .story-cta { color: #5a32b8; }
+.story[data-app="nyoodle"] { background: linear-gradient(160deg, #fff0c6, #ffcf8a 45%, #ff94ae); }
+.story[data-app="nyoodle"] .story-cta { color: #b03a17; }
 /* narrower windows: smaller phones, fanned tighter, so the copy keeps clear of them */
 @container (min-width: 521px) and (max-width: 860px) {
   .story-fan { --cw: 33%; }
   .story-fan .story-art { --pw: 172px; top: 76px; right: calc(28cqw - var(--pw) / 2); }
-  .story[data-app="myhabitowl"] .story-art { left: calc(28cqw - var(--pw) / 2); }
+  .story[data-app="nyoodle"] .story-art { left: calc(28cqw - var(--pw) / 2); }
   .story-fan .fan-l { translate: calc(var(--pw) * -.42) 34px; }
   .story-fan .fan-r { translate: calc(var(--pw) * .42) 34px; }
   .story-fan:hover .fan-l { translate: calc(var(--pw) * -.46) 30px; rotate: -10deg; }
   .story-fan:hover .fan-r { translate: calc(var(--pw) * .46) 30px; rotate: 10deg; }
 }
 /* the second one is mirrored, so the two don't read as a list */
-.story[data-app="myhabitowl"] .story-copy, .story[data-app="myhabitowl"] .story-cta { left: auto; right: 34px; }
-.story[data-app="myhabitowl"] .story-cta { right: calc(var(--cw) + 34px); translate: 100% 0; }
-.story[data-app="myhabitowl"] .story-art { right: auto; left: calc(29cqw - var(--pw) / 2); }
+.story[data-app="nyoodle"] .story-copy, .story[data-app="nyoodle"] .story-cta { left: auto; right: 34px; }
+.story[data-app="nyoodle"] .story-cta { right: calc(var(--cw) + 34px); translate: 100% 0; }
+.story[data-app="nyoodle"] .story-art { right: auto; left: calc(29cqw - var(--pw) / 2); }
 
 .row { position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; }
 .row + .row::before { content: ""; position: absolute; top: 0; left: 72px; right: 0; border-top: .5px solid var(--sep); }
@@ -820,12 +820,12 @@ html:not(.chrome) .dock { pointer-events: none; }
   .story[data-app="clawdisland"] { height: 280px; }
   .story[data-app="clawdisland"] .story-art { width: 92%; margin-left: -46%; top: 16px; border-radius: 14px; }
   .story-fan { height: 580px; }
-  .story-fan .story-copy, .story[data-app="myhabitowl"] .story-copy { top: 24px; left: 26px; right: 26px; width: auto; translate: none; }
+  .story-fan .story-copy, .story[data-app="nyoodle"] .story-copy { top: 24px; left: 26px; right: 26px; width: auto; translate: none; }
   .story-fan .story-copy img { width: 46px; height: 46px; margin-bottom: 12px; }
-  .story-fan .story-art, .story[data-app="myhabitowl"] .story-art { --pw: 190px; top: 246px; left: calc(50% - 95px); right: auto; }
+  .story-fan .story-art, .story[data-app="nyoodle"] .story-art { --pw: 190px; top: 246px; left: calc(50% - 95px); right: auto; }
   .story-fan .fan-l { translate: -92px 40px; }
   .story-fan .fan-r { translate: 92px 40px; }
-  .story-fan .story-cta, .story[data-app="myhabitowl"] .story-cta { left: 50%; right: auto; bottom: 22px; translate: -50% 0; box-shadow: 0 8px 24px -6px rgba(30, 0, 40, .5); }
+  .story-fan .story-cta, .story[data-app="nyoodle"] .story-cta { left: 50%; right: auto; bottom: 22px; translate: -50% 0; box-shadow: 0 8px 24px -6px rgba(30, 0, 40, .5); }
   .page::before { top: -60px; border-radius: 30px 30px 0 0; }
   .sec { margin-top: 36px; }
   .sec-head { flex-direction: column; gap: 2px; }

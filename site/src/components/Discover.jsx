@@ -96,6 +96,11 @@ export default function Discover({ time }) {
             <Story key={id} id={id} />
           ))}
         </div>
+        <div className="more mac-rows">
+          {DISCOVER.appStoreRows.map((id) => (
+            <AppRow key={id} id={id} />
+          ))}
+        </div>
       </Section>
 
       <Section id="more" title="More by Sebastian" note="Side projects and experiments">

@@ -16,7 +16,7 @@ Rules the kit keeps:
 
 ## iPhone apps
 
-`phones.html` makes the posters for ShadowLift, MyHabitOwl and MealPrepAI (`.poster`, 420×912, converted to
+`phones.html` makes the posters for ShadowLift, Nyoodle, MyHabitOwl and MealPrepAI (`.poster`, 420×912, converted to
 840×1824) and the bare transparent phones for the cards on Today (`.cut`, screenshot with
 `omitBackground: true`, into `../public/img/ios/`). DrivePass uses its own App Store posters.
 
