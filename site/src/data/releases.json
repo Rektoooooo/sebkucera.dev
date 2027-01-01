@@ -20,9 +20,9 @@
     "store": true
   },
   "nyoodle": {
-    "version": "1.0",
-    "date": "2026-12-26",
-    "summary": "",
+    "version": "1.1",
+    "date": "2026-12-31",
+    "summary": "Cat bridges! Two cats can share one tile now: one walks over, the other sneaks under. They take the place of the boards with the lights off.",
     "first": {
       "date": "2026-12-26"
     },
